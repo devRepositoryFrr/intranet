@@ -9,41 +9,26 @@ import Alert from '../../assets/js/Alerta.js';
 import Axios from 'axios';
 import { disabled_button, enabled_button } from '../../assets/js/botones'
 import { getUserCredenciales } from '../../utils/storage';
-const user = getUserCredenciales();
-function obtenerTipoSoporte() {
 
-console.log("soporte: ",user)
-	//var user = (JSON.parse(localStorage.getItem('credenciales')) == null) ? JSON.parse('[{"email":"notloged","nombre":""}]') : user = JSON.parse(localStorage.getItem('credenciales'));
-	$.each(user[0], function (key, value) {
-		$("#soporte_txt" + key).text(value);
-	});
-
-	$(".tipoSoporte").remove();
-	var items = [];
-	$("#soporte_cbotipo").append("<option class='tipoSoporte' value='0'>--Selecciona--</option>");
-	$.getJSON("https://sistemaintegral.conavi.gob.mx:81/api/tipo_soporte", function (data) {
-		$.each(data, function (key, val) {
-			$("#soporte_cbotipo").append("<option class='tipoSoporte' value='" + val.id + "'>" + val.descripcion + "</option>");
-
-		});
-	});
-
-}
 
 let subject = "soportesistemas@conavi.gob.mx";
 //let subject = "jmvargas@conavi.gob.mx";
 
 
 export default function ModalSp() {
-	useEffect(() => {
-		 const user = getUserCredenciales();
-   			 if (!user) {
-    		  window.location.href = "/int/#/";
-     		 return;
-   			 }
-			 console.log("sp: ",user)
-		limpiar();
-		obtenerTipoSoporte();
+	const [user, setUser] = useState(getUserCredenciales());
+
+    useEffect(() => {
+        const currentUser = getUserCredenciales();
+        setUser(currentUser);
+
+        if (!currentUser) {
+            window.location.href = "/int/#/";
+            return;
+        }
+
+        limpiar();
+        obtenerTipoSoporte(currentUser);
 
 		let botones = 1;
 		$("#add-archivo").click(function () {
@@ -135,9 +120,15 @@ export default function ModalSp() {
 		});
 
 
-	});
+	},[]);
 
-
+function obtenerTipoSoporte(currentUser) {
+        if (!currentUser || !currentUser[0]) return;
+        $.each(currentUser[0], function (key, value) {
+            $("#soporte_txt" + key).text(value);
+        });
+        // ...
+    }
 
 
 

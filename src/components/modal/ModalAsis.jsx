@@ -6,7 +6,6 @@ import '../../assets/css/soporte.css';
 import '../../assets/js/soporte.js';
 import "datatables.net-dt/css/dataTables.dataTables.min.css"
 import "datatables.net-dt/js/dataTables.dataTables"
-import { asistencia } from '../Inicio.jsx';
 import React, { useState, useEffect } from 'react';
 import Alert from '../../assets/js/Alerta.js';
 import Axios from 'axios';
@@ -14,15 +13,7 @@ import { disabled_button, enabled_button } from '../../assets/js/botones'
 import { da } from 'date-fns/locale';
 import { getUserCredenciales } from '../../utils/storage';
 const user = getUserCredenciales();
-function obtenerTipoSoporte() {
-	//var user = (JSON.parse(localStorage.getItem('credenciales'))==null)?JSON.parse('[{"email":"notloged","nombre":""}]'):user=JSON.parse(localStorage.getItem('credenciales'));
-	$.each(user[0], function (key, value) {
-		$("#asist_txt" + key).text(value);
-		$("#Sasist_txt" + key).text(value);
-	});
-	$(".tipoSoporte").remove();
 
-}
 var api_cnfg = "https://sistemaintegral.conavi.gob.mx:81";
 //var api_cnfg = "http://localhost:3001";
 var dt = null;
@@ -112,16 +103,19 @@ function getAsis() {
 }
 
 export default function ModalAsis() {
+	const [user, setUser] = useState(getUserCredenciales());
 	const [ipAddress, setIPAddress] = useState('')
 	const [country, setCountry] = useState('')
 	const [latitude, setLatitude] = useState('')
 	const [longitude, setLongitude] = useState('')
 	const [date, setDate] = useState(new Date());
+	const [activeTab, setActiveTab] = useState('tab-01'); // <--- NUEVO
 	var options = { hour12: false };
 
 	useEffect(() => {
-		const user = getUserCredenciales();
-   		 if (!user) {
+		const currentUser = getUserCredenciales();
+			setUser(currentUser);
+   		 if (!currentUser) {
     		  window.location.href = "/int/#/";
      		 return;
   			 }
@@ -134,7 +128,7 @@ export default function ModalAsis() {
 				setLongitude(data.longitude)
 			})
 		limpiar();
-		obtenerTipoSoporte();
+		obtenerAistencia(currentUser);
 		$("#cmbMes").change(function () { // get the selected file from the input
 			getAsis();
 		});
@@ -144,6 +138,16 @@ export default function ModalAsis() {
 		}
 	}, []);
 
+
+function obtenerAistencia(currentUser) {
+	//var user = (JSON.parse(localStorage.getItem('credenciales'))==null)?JSON.parse('[{"email":"notloged","nombre":""}]'):user=JSON.parse(localStorage.getItem('credenciales'));
+	$.each(currentUser[0], function (key, value) {
+		$("#asist_txt" + key).text(value);
+		$("#Sasist_txt" + key).text(value);
+	});
+	$(".tipoSoporte").remove();
+
+}
 	$("#status").hide();
 	var window_focus;
 
@@ -184,7 +188,8 @@ export default function ModalAsis() {
 				(response) => {
 					if (response.data[0].en == "0") {
 						limpiar();
-						asistencia();
+						//asistencia();
+						getAsis();
 						Alert("¡Registraste tú entrada con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
 					} else if (response.data[0].en >= "1") {
 						Alert("<strong>Ya cuentas</strong> con registro de entrada", "alertaOp alert alert-danger alert-dismissible");
@@ -246,7 +251,8 @@ export default function ModalAsis() {
 					//console.log("salida ", response.data[0].en)
 					if (response.data[0].en != "0" && response.data[0].en != "-1") {
 						limpiar();
-						asistencia();
+						//asistencia();
+						getAsis(); // <-- refresca la tabla local
 						Alert("¡Registraste tú salida con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
 					} else if (response.data[0].en == "0") {
 						Alert("<strong>No cuentas</strong> con registro de entrada", "alertaOp alert alert-danger alert-dismissible");
@@ -281,13 +287,25 @@ export default function ModalAsis() {
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Control de Asistencia</h4>
 			</div>
 			<div class='modal-body masis' style={{ overflowX: "auto", overflowY: "auto", padding: 20 }}>
-				<ul class="nav nav-tabs">
-					<li class="active"><a data-toggle="tab" href=".tab-01">Checar Entrada</a></li>
-					<li><a data-toggle="tab" href=".tab-02">Checar Salida</a></li>
-					<li><a data-toggle="tab" href=".tab-03" onClick={chMes}>Control de Asistencia</a></li>
-				</ul>
+				<ul className="nav nav-tabs">
+                    <li className={activeTab === 'tab-01' ? 'active' : ''}>
+                        <a href="#tab-01" onClick={e => { e.preventDefault(); setActiveTab('tab-01'); }}>
+                            Checar Entrada
+                        </a>
+                    </li>
+                    <li className={activeTab === 'tab-02' ? 'active' : ''}>
+                        <a href="#tab-02" onClick={e => { e.preventDefault(); setActiveTab('tab-02'); }}>
+                            Checar Salida
+                        </a>
+                    </li>
+                    <li className={activeTab === 'tab-03' ? 'active' : ''}>
+                        <a href="#tab-03" onClick={e => { e.preventDefault(); setActiveTab('tab-03'); chMes(); }}>
+                            Control de Asistencia
+                        </a>
+                    </li>
+                </ul>
 				<div class="tab-content">
-					<div class="tab-pane active tab-01" id="tab-01">
+					<div className={`tab-pane${activeTab === 'tab-01' ? ' active' : ''} tab-01`} id="tab-01">
 						<form id="frmAsis">
 							<div>
 								<p>Área: <strong><span name="asist.txtarea" id="asist_txtarea" retrieve="asist_txtarea"></span></strong></p>
@@ -307,7 +325,7 @@ export default function ModalAsis() {
 						<button id="btnGuardar-e" class='col-md-3 col-xs-12 btn-primary pull-right' type="button" onClick={submitInsert}>Guardar</button>
 						<button id="btnCerrar-e" class='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
 					</div>
-					<div class="tab-pane tab-02" id="tab-02">
+					<div className={`tab-pane${activeTab === 'tab-02' ? ' active' : ''} tab-02`} id="tab-02">
 
 						<form id="frmAsisS">
 							<div>
@@ -326,7 +344,7 @@ export default function ModalAsis() {
 <p>Your longitude is: {longitude}</p>
 </div>*/}
 					</div>
-					<div class="tab-pane tab-03" id="tab-03">
+					<div className={`tab-pane${activeTab === 'tab-03' ? ' active' : ''} tab-03`} id="tab-03">
 						<div class="form-group">
 							<label class="control-label" for="cmbMes">Mes:</label>
 							<select class="input-sm form-control" id="cmbMes">

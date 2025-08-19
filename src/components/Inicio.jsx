@@ -34,8 +34,9 @@ import { getUserCredenciales } from '../utils/storage';
 import Alert from '../assets/js/Alerta.js';
 import Axios from 'axios';
 import SystemsGalery from './SystemsGalery';
+import PDFCE24 from "../assets/docs/4.1.2.pdf";
 const apiKey = process.env.REACT_APP_API_KEY;
-const user = getUserCredenciales();
+//const user = getUserCredenciales();
 let modulo = "Inicio";
 let tries = 0;
 var _currentTime = new Date()
@@ -77,40 +78,6 @@ const validarPsw = () => {
 	return do_;
 }
 
-
-const submitPsw = () => {
-	if (validarPsw()) {
-
-		//var user = JSON.parse(localStorage.getItem('credenciales'));
-		Axios.post(apiKey + '/api/cambio_contrasena', {
-
-			password: $("#n_password").val(),
-			email: user[0].email,
-		}).then(
-			(response) => {
-
-				if (response.data != "") {
-					Alert("¡Actualizaste tu contraseña con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
-					$(".modal-psw").css("display", "none");
-					localStorage.setItem('flag', "[{\"cambio\":\"1\"}]");
-				} else {
-					Alert("<strong>Ocurrió un error</strong> al actualizar tu contraseña.", "alertaOp alert alert-danger alert-dismissible");
-
-				}
-			},
-		).catch(
-
-			(err) => {
-				alert();
-				//console.log(err)
-			});
-	} else {
-
-	}
-
-
-};
-
 function juridico() {
 	scroll("bread");
 	window.location.href = "/int/#/Juridico";
@@ -119,13 +86,6 @@ function juridico() {
 function difusion() {
 	scroll("bread");
 	window.location.href = "/int/#/Galeria";
-}
-
-function comeri() {
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-	scroll("bread");
-	window.location.href = "/int/#/Comeri";
-	$("#cboUsuario_pn").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
 }
 
 function obtenerDirectorio(tipo) {
@@ -172,21 +132,7 @@ console.log(data);
 
 }
 
-function obtenerReservaciones() {
 
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-
-	$.getJSON( apiKey+ "/api/ver_reservaciones/" + user[0].email, function (data) {
-		var items = [];
-		$.each(data, function (key, val) {
-			items.push("<div style='padding:10px; text-align:'center'' class='list-lb'><div class='hidden' id='dv" + val.id + "'><i id='a" + val.id + "' class='fas fa-check-circle conf box'></i><i id='c" + val.id + "' class='fas fa-times-circle  canc box'></i></div><i id='d" + val.id + "'  class='fas fa-minus-circle  del '></i>" + val.detalle + "</div>");
-		});
-		$(".list-lb").remove();
-		$(".lb-list").append(items);
-		$('#lb-counter').text(items.length);
-	});
-
-}
 
 function obtenerTitulosNt() {
 	$(".enlace-nt").remove();
@@ -316,49 +262,7 @@ function obtenerTipoSoporte() {
 
 }
 
-function obtenerStatusTicket() {
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
 
-	$.getJSON( apiKey + "/api/ver_tickets/" + user[0].email, function (data) {
-		var items = [];
-		$.each(data, function (key, val) {
-			var icon = "";
-			switch (val.id_status) {
-				case "P":
-					icon = "fas fa-history"
-					break;
-				case "A":
-					icon = "fas fa-sync-alt"
-					break;
-				case "C":
-					icon = "fas fa-check-double"
-					break;
-				case "R":
-					icon = "fas fa-times"
-			}
-			items.push(
-				"<li id='spv" + key + "' class='list-item'> " +
-				"<div class='stat-" + val.id_status + "'> " +
-				"<i style='width:64px;height:64px;;font-size: 30px;color: #fff;margin-top: 17px;' class='" + icon + "'></i>" +
-				"</div> " +
-				"<div class='list-item-content'> " +
-				"<h4 class='h4'>" + val.id_soporte + "</h4> " +
-				"<p class='p'>" + val.fecha + "</p> " +
-				"<div class='hidden box-dt list-detail'> " +
-				"<p id='descripcion' class='p ln'><strong>Status: </strong>" + val.status + "</p> " +
-				"<p id='descripcion' class='p ln'><strong>Asignado a: </strong>" + val.asignacion + "</p> " +
-				"<p id='descripcion' class='p ln'><strong>Descripcion del problema: </strong>" + val.descripcion + "</p> " +
-				"<p id='descripcion' class='p ln'><strong>Fecha de cierre: </strong>" + val.fecha_cierre + "</p> " +
-				"</div> " +
-				"</div> " +
-				"</li> ");
-		});
-		$(".list-item").remove();
-		$(".list-spv").append(items);
-		$('#spV-counter').text(items.length);
-	});
-
-}
 
 
 
@@ -489,84 +393,6 @@ function UpperFirst(str) {
 	return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-const load = () => {
-
-	//var refreshIntervalId = setInterval(() => {
-	const script = document.createElement("script");
-	script.id = "fmwk_gob";
-	script.src = "https://framework-gb.cdn.gob.mx/gobmx.js";
-	script.async = true;
-	document.body.appendChild(script);
-	var fnac = "";
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-	var flag = JSON.parse(localStorage.getItem('flag'));
-	$.each(user, function (key, val) {
-		$("#usr").text(val.nombre);
-
-		var d = new Date();
-
-		var month = d.getMonth() + 1;
-		var day = d.getDate();
-
-		var output = d.getFullYear() + '-' +
-			(month < 10 ? '0' : '') + month + '-' +
-			(day < 10 ? '0' : '') + day;
-
-
-		fnac = (new Date).getFullYear() + val.fecha_nacimiento.toString().substring(4, 10);
-
-		if (fnac == output) {
-			let cad = $("#usr").text().split(" ");
-
-			$("#fire").removeClass("hidden")
-			$("#brth").text("Feliz Cumpleaños " + UpperFirst(cad[cad.length - 1].toLowerCase()));
-			firework();
-		}
-
-	});
-	$.each(flag, function (key_, val_) {
-		if (val_.cambio == "0") {
-			$(".modal-psw").css("display", "block");
-
-		} else {
-
-		}
-	});
-	if ($('#navbarMainCollapse').length != 0) {
-		//clearInterval(refreshIntervalId);
-		$("#fmwk_gob").remove();
-	} else {
-		$("#fmwk_gob").remove();
-	}
-
-	var Permisos = [];
-	var Modulos = [];
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-
-	$.each(user, function (key, val) {
-		Permisos = val.permisos.split(",");
-		Modulos = val.modulos.split(",");
-	});
-//console.log(Permisos)
-	for (var i = 0; i < Modulos.length; i++) {
-
-		if (Permisos.toString().match(Modulos[i])) {
-
-		} else {
-			$("#" + Modulos[i]).remove();
-		}
-
-	}
-	$(".loading").addClass("hidden");
-	//}, 400);
-
-	$("html, body").removeClass("gbColor");
-	$("body").addClass("Inicio");
-
-
-
-}
-
 const soporte = () => {
 	window.location.href = "/int/#/Soporte";
 
@@ -601,45 +427,6 @@ const add_ntf = () => {
 	$("#content-ntf").css("display", "block");
 
 }
-
-//nueva reservación de sala
-const add_bt = () => {
-	$("#modal").css("display", "block");
-	$('html').css("overflow", "hidden");
-	$("#content-bt").css("display", "block");
-
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-	$("#cboUsuario").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
-
-}
-
-//liberar sala
-const add_lb = () => {
-	obtenerReservaciones();
-	$("#modal").css("display", "block");
-	$('html').css("overflow", "hidden");
-	$("#content-lb").css("display", "block");
-}
-
-const add_sac = () => {
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-	$("#cboUsuario_s").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
-
-
-	$("#modal").css("display", "block");
-	$('html').css("overflow", "hidden");
-	$("#content-sac").css("display", "block");
-}
-
-const add_svh = () => {
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
-	$("#cboUsuario_v").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
-
-	$("#modal").css("display", "block");
-	$('html').css("overflow", "hidden");
-	$("#content-svh").css("display", "block");
-}
-
 
 const add_asis = (tipo) => {
 
@@ -721,14 +508,7 @@ const open_nticket = (tipo) => {
 	//obtenerTipoSoporte();
 }
 
-//ver tickets capturados
-const open_vticket = (tipo) => {
-	obtenerStatusTicket();
-	$("#modal").css("display", "block");
-	$('html').css("overflow", "hidden");
-	$("#content-spV").css("display", "block");
 
-}
 
 function firework() {
 	(function () {
@@ -1322,36 +1102,6 @@ function firework() {
 
 }
 
-
-export function asistencia() {
-	$('body').on('click', '#asist_', function () {
-		add_asis();
-	});
-	//var user = (JSON.parse(localStorage.getItem('credenciales'))==null)?JSON.parse('[{"email":"notloged","nombre":""}]'):user=JSON.parse(localStorage.getItem('credenciales'));
-	//console.log("usuario: ",user)
-	const email = user[0].email;
-	console.log(email)
-	const d = new Date().toLocaleDateString('en-CA');
-	const h = new Date().toLocaleTimeString("en-US", { hour12: false });
-	//console.log(email)
-	$.getJSON( apiKey + "/api/todAsis/" + email + "/" + d, function (data) {
-
-		var items = [];
-		//console.log(data)
-		if (data.length != 0) {
-			$.each(data, function (key, val) {
-				var ent = val.entrada;
-				var sal = val.salida;
-				//console.log("salida ",sal)
-				$("#asistencia").removeClass("basis").css("textAlign", "left").html('<table class="table"><thead><tr><th>Entrada</th><th>Salida</th></tr></thead><tbody><tr><td>' + ent + '</td><td>' + sal + '</td></tr></tbody></table>');
-			});
-		} else if (h <= "10:00:59") {
-			$("#asistencia").addClass("basis").css("textAlign", "").html('<a class = "white" id="asist_" fontSize: 400 }}><i class="fas fa-user-check top-buffer-x15"> </i></a>');
-		} else {
-			$("#asistencia").removeClass("basis").css("textAlign", "left").html('<table class="table"><thead><tr><th>Entrada</th><th>Salida</th></tr></thead><tbody><tr><td>-</td><td>-</td></tr></tbody></table>');
-		}
-	});
-}
 function addEnlacesCn() {
 	$.getJSON("https://sistemaintegral.conavi.gob.mx:81/api/titulos_Ce/L", function (data) {
 		//$.getJSON("http://localhost:3001/api/titulos_pl/L/"+bloque, function (data) {
@@ -1374,15 +1124,22 @@ function addEnlacesCn() {
 }
 
 function Inicio(props) {
+	const [user, setUser] = useState(getUserCredenciales());
 	//const isLogged = localStorage.getItem('credenciales');
 	//let datos = JSON.parse(isLogged);
 	useEffect(() => {
+const handleStorage = () => {
+      setUser(getUserCredenciales());
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
 
+  useEffect(() => {
     if (!user) {
       window.location.href = "/int/#/";
-      //return;
+      return;
     }
-
 		asistencia();
 		//firework()
 		if (!user) {
@@ -1402,9 +1159,267 @@ function Inicio(props) {
 			$("#canvas-container").remove()
 
 		}, 4000)
+	}, [user]);
+
+function asistencia() {
+  $('body').off('click', '#asist_'); // Limpia eventos previos para evitar duplicados
+  $('body').on('click', '#asist_', function () {
+    add_asis();
+  });
+  if (!user || !user[0]) return;
+  const email = user[0].email;
+  const d = new Date().toLocaleDateString('en-CA');
+  const h = new Date().toLocaleTimeString("en-US", { hour12: false });
+  $.getJSON(apiKey + "/api/todAsis/" + email + "/" + d, function (data) {
+    if (data.length !== 0) {
+      $.each(data, function (key, val) {
+        var ent = val.entrada;
+        var sal = val.salida;
+        $("#asistencia")
+          .removeClass("basis")
+          .css("textAlign", "left")
+          .html(
+            '<table class="table"><thead><tr><th>Entrada</th><th>Salida</th></tr></thead><tbody><tr><td>' +
+              ent +
+              '</td><td>' +
+              sal +
+              '</td></tr></tbody></table>'
+          );
+      });
+    } else if (h <= "10:00:59") {
+      $("#asistencia")
+        .addClass("basis")
+        .css("textAlign", "")
+        .html(
+          '<a class="white" id="asist_"><i class="fas fa-user-check top-buffer-x15"></i></a>'
+        );
+    } else {
+      $("#asistencia")
+        .removeClass("basis")
+        .css("textAlign", "left")
+        .html(
+          '<table class="table"><thead><tr><th>Entrada</th><th>Salida</th></tr></thead><tbody><tr><td>-</td><td>-</td></tr></tbody></table>'
+        );
+    }
+  });
+}
+function comeri() {
+  scroll("bread");
+  window.location.href = "/int/#/Comeri";
+  if (user && user[0]) {
+    $("#cboUsuario_pn").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
+  }
+}
+function add_bt() {
+    $("#modal").css("display", "block");
+    $('html').css("overflow", "hidden");
+    $("#content-bt").css("display", "block");
+    if (user && user[0]) {
+      $("#cboUsuario").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
+    }
+  }
+  function add_sac(){
+	if (user && user[0]) {
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+	$("#cboUsuario_s").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
+	}
+
+	$("#modal").css("display", "block");
+	$('html').css("overflow", "hidden");
+	$("#content-sac").css("display", "block");
+}
+
+function add_svh(){
+	if (user && user[0]) {
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+	$("#cboUsuario_v").append("<option value='" + user[0].email + "'>" + user[0].nombre + "</option>");
+}
+	$("#modal").css("display", "block");
+	$('html').css("overflow", "hidden");
+	$("#content-svh").css("display", "block");
+}
+function submitPsw(){
+	if (validarPsw()) {
+
+		//var user = JSON.parse(localStorage.getItem('credenciales'));
+		Axios.post(apiKey + '/api/cambio_contrasena', {
+
+			password: $("#n_password").val(),
+			email: user[0].email,
+		}).then(
+			(response) => {
+
+				if (response.data != "") {
+					Alert("¡Actualizaste tu contraseña con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
+					$(".modal-psw").css("display", "none");
+					localStorage.setItem('flag', "[{\"cambio\":\"1\"}]");
+				} else {
+					Alert("<strong>Ocurrió un error</strong> al actualizar tu contraseña.", "alertaOp alert alert-danger alert-dismissible");
+
+				}
+			},
+		).catch(
+
+			(err) => {
+				alert();
+				//console.log(err)
+			});
+	} else {
+
+	}
+
+
+}
+function obtenerReservaciones() {
+
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+	if (user && user[0]) {
+	$.getJSON( apiKey+ "/api/ver_reservaciones/" + user[0].email, function (data) {
+		var items = [];
+		$.each(data, function (key, val) {
+			items.push("<div style='padding:10px; text-align:'center'' class='list-lb'><div class='hidden' id='dv" + val.id + "'><i id='a" + val.id + "' class='fas fa-check-circle conf box'></i><i id='c" + val.id + "' class='fas fa-times-circle  canc box'></i></div><i id='d" + val.id + "'  class='fas fa-minus-circle  del '></i>" + val.detalle + "</div>");
+		});
+		$(".list-lb").remove();
+		$(".lb-list").append(items);
+		$('#lb-counter').text(items.length);
+	});
+	}
+}
+//liberar sala
+const add_lb = () => {
+	obtenerReservaciones();
+	$("#modal").css("display", "block");
+	$('html').css("overflow", "hidden");
+	$("#content-lb").css("display", "block");
+}
+function obtenerStatusTicket() {
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+
+	$.getJSON( apiKey + "/api/ver_tickets/" + user[0].email, function (data) {
+		var items = [];
+		$.each(data, function (key, val) {
+			var icon = "";
+			switch (val.id_status) {
+				case "P":
+					icon = "fas fa-history"
+					break;
+				case "A":
+					icon = "fas fa-sync-alt"
+					break;
+				case "C":
+					icon = "fas fa-check-double"
+					break;
+				case "R":
+					icon = "fas fa-times"
+			}
+			items.push(
+				"<li id='spv" + key + "' class='list-item'> " +
+				"<div class='stat-" + val.id_status + "'> " +
+				"<i style='width:64px;height:64px;;font-size: 30px;color: #fff;margin-top: 17px;' class='" + icon + "'></i>" +
+				"</div> " +
+				"<div class='list-item-content'> " +
+				"<h4 class='h4'>" + val.id_soporte + "</h4> " +
+				"<p class='p'>" + val.fecha + "</p> " +
+				"<div class='hidden box-dt list-detail'> " +
+				"<p id='descripcion' class='p ln'><strong>Status: </strong>" + val.status + "</p> " +
+				"<p id='descripcion' class='p ln'><strong>Asignado a: </strong>" + val.asignacion + "</p> " +
+				"<p id='descripcion' class='p ln'><strong>Descripcion del problema: </strong>" + val.descripcion + "</p> " +
+				"<p id='descripcion' class='p ln'><strong>Fecha de cierre: </strong>" + val.fecha_cierre + "</p> " +
+				"</div> " +
+				"</div> " +
+				"</li> ");
+		});
+		$(".list-item").remove();
+		$(".list-spv").append(items);
+		$('#spV-counter').text(items.length);
 	});
 
+}
+//ver tickets capturados
+const open_vticket = (tipo) => {
+	obtenerStatusTicket();
+	$("#modal").css("display", "block");
+	$('html').css("overflow", "hidden");
+	$("#content-spV").css("display", "block");
 
+}
+const load = () => {
+
+	//var refreshIntervalId = setInterval(() => {
+	const script = document.createElement("script");
+	script.id = "fmwk_gob";
+	script.src = "https://framework-gb.cdn.gob.mx/gobmx.js";
+	script.async = true;
+	document.body.appendChild(script);
+	var fnac = "";
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+	var flag = JSON.parse(localStorage.getItem('flag'));
+	$.each(user, function (key, val) {
+		$("#usr").text(val.nombre);
+
+		var d = new Date();
+
+		var month = d.getMonth() + 1;
+		var day = d.getDate();
+
+		var output = d.getFullYear() + '-' +
+			(month < 10 ? '0' : '') + month + '-' +
+			(day < 10 ? '0' : '') + day;
+
+
+		fnac = (new Date).getFullYear() + val.fecha_nacimiento.toString().substring(4, 10);
+
+		if (fnac == output) {
+			let cad = $("#usr").text().split(" ");
+
+			$("#fire").removeClass("hidden")
+			$("#brth").text("Feliz Cumpleaños " + UpperFirst(cad[cad.length - 1].toLowerCase()));
+			firework();
+		}
+
+	});
+	$.each(flag, function (key_, val_) {
+		if (val_.cambio == "0") {
+			$(".modal-psw").css("display", "block");
+
+		} else {
+
+		}
+	});
+	if ($('#navbarMainCollapse').length != 0) {
+		//clearInterval(refreshIntervalId);
+		$("#fmwk_gob").remove();
+	} else {
+		$("#fmwk_gob").remove();
+	}
+
+	var Permisos = [];
+	var Modulos = [];
+	//var user = JSON.parse(localStorage.getItem('credenciales'));
+
+	$.each(user, function (key, val) {
+		Permisos = val.permisos.split(",");
+		Modulos = val.modulos.split(",");
+	});
+//console.log(Permisos)
+	for (var i = 0; i < Modulos.length; i++) {
+
+		if (Permisos.toString().match(Modulos[i])) {
+
+		} else {
+			$("#" + Modulos[i]).remove();
+		}
+
+	}
+	$(".loading").addClass("hidden");
+	//}, 400);
+
+	$("html, body").removeClass("gbColor");
+	$("body").addClass("Inicio");
+
+
+
+}
 	return (
 		<div className="Inicio">
 			<header>
@@ -1556,7 +1571,17 @@ function Inicio(props) {
 							<a href="https://sistemaintegral.conavi.gob.mx:81/int/#/cepci" target={"_blank"}><img width={650} class="img-responsive" src="https://sistemaintegral.conavi.gob.mx:81/int/cepci_conv.png"></img></a>
 						</div>
 					</div>
-
+<div ></div><strong><h10>“Informe Anual de Actividades del Comité de Ética”</h10></strong>
+					<hr class="red"></hr>
+					<div class="cepci-vot bottom-buffer">
+						<div class="">
+							<ul>
+    <li><a href={PDFCE24} target="_blank" rel="noopener noreferrer">
+         INFORME ANUAL DE
+ACTIVIDADES 2024</a> </li>
+  </ul>
+						</div>
+					</div>
 					<div ></div><strong><h10>Programa Nacional de Combate a la Corrupción y la Impunidad y de Mejora de la Gestión Pública 2019-2024</h10></strong>
 					<hr class="red"></hr>
 					<div class="cepci-vot bottom-buffer">

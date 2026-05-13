@@ -1,0 +1,64 @@
+.menu * {
+    list-style: none;
+}
+
+.menu {
+    padding-inline-start: 0px !important;
+}
+
+.menu li {
+    line-height: 180%;
+}
+
+.menu li a:before {
+    content: "●";
+    color: #821b3f;
+    margin-right: 4px;
+}
+
+.menu input[name="list"] {
+    position: absolute;
+    left: -1000em;
+}
+
+.menu label:before {
+    content: "►";
+    margin-right: 4px;
+    color: #821b3f;
+}
+
+.menu input:checked~label:before {
+    content: "▼";
+}
+
+.menu .interior {
+    display: none;
+}
+
+.menu input:checked~ul {
+    display: block;
+}
+
+			.card-header {
+    padding: .75rem 1.25rem;
+    margin-bottom: 0;
+    background-color: rgba(0, 0, 0, .03);
+    border-bottom: 1px solid rgba(0, 0, 0, .125);
+}
+.card-list {
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: .25rem;
+    padding: 10px;
+}

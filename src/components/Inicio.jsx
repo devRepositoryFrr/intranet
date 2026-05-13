@@ -141,7 +141,7 @@ function obtenerDirectorio(tipo) {
 
         var items = [];
 
-console.log(data);
+//console.log(data);
 
         $.each(data, function (key, val) {
 

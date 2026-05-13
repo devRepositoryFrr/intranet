@@ -161,12 +161,16 @@ function Documentos() {
     };
 
     const submitFile = async (path) => {
+        const safeName = file.name.replace(/\s+/g, "_");
+        const renamedFile = new File([file], safeName, { type: file.type });
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("file", renamedFile);
         formData.append("path", path);
 
+        console.log("[UPLOAD] enviando:", { path, fileName: safeName, size: renamedFile.size, type: renamedFile.type });
+
         try {
-            await Axios.post(
+            const resp = await Axios.post(
                 'https://sistemaintegral.conavi.gob.mx:81/api/upload',
                 formData,
                 {
@@ -175,9 +179,23 @@ function Documentos() {
                     }
                 }
             );
-            return true;
+            console.log("[UPLOAD] respuesta:", resp.status, resp.data);
+            return resp.status >= 200 && resp.status < 300;
         } catch (error) {
-            console.error("Error al subir archivo:", error);
+            console.error("[UPLOAD] status:", error.response && error.response.status);
+            console.error("[UPLOAD] body raw:", error.response && error.response.data);
+            console.error("[UPLOAD] body JSON:", JSON.stringify(error.response && error.response.data, Object.getOwnPropertyNames((error.response && error.response.data && error.response.data.message) || {}), 2));
+            try {
+                const m = error.response && error.response.data && error.response.data.message;
+                if (m) {
+                    console.error("[UPLOAD] message.code:", m.code);
+                    console.error("[UPLOAD] message.errno:", m.errno);
+                    console.error("[UPLOAD] message.syscall:", m.syscall);
+                    console.error("[UPLOAD] message.path:", m.path);
+                    console.error("[UPLOAD] message.message:", m.message);
+                    console.error("[UPLOAD] message keys:", Object.keys(m));
+                }
+            } catch(e) {}
             return false;
         }
     };
@@ -196,15 +214,15 @@ function Documentos() {
             );
 
             if (response.data !== "") {
-                alert("¡Registraste un nuevo un nuevo documento con éxito!");
+                window.mostrarAlertaGlobal("¡Registraste un nuevo documento con éxito!", "alert-success");
                 return true;
             } else {
-                alert("Ocurrió un error al registrar este documento.");
+                window.mostrarAlertaGlobal("Ocurrió un error al registrar este documento.", "alert-danger");
                 return false;
             }
         } catch (error) {
             console.error("Error al insertar documento:", error);
-            alert("Ocurrió un error al registrar este documento.");
+            window.mostrarAlertaGlobal("Ocurrió un error al registrar este documento.", "alert-danger");
             return false;
         }
     };
@@ -217,10 +235,10 @@ function Documentos() {
             );
 
             if (response.data !== "") {
-                alert("¡Modificación exitosa!");
+                window.mostrarAlertaGlobal("¡Modificación exitosa!", "alert-success");
                 return true;
             } else {
-                alert("Ocurrió un error al realizar esta modificación.");
+                window.mostrarAlertaGlobal("Ocurrió un error al realizar esta modificación.", "alert-danger");
                 return false;
             }
         } catch (error) {
@@ -237,10 +255,10 @@ function Documentos() {
             );
 
             if (response.data !== "") {
-                alert("¡Modificación exitosa!");
-                window.location.reload();
+                window.mostrarAlertaGlobal("¡Modificación exitosa!", "alert-success");
+                setTimeout(() => window.location.reload(), 1500);
             } else {
-                alert("Ocurrió un error al realizar esta modificación.");
+                window.mostrarAlertaGlobal("Ocurrió un error al realizar esta modificación.", "alert-danger");
                 return false;
             }
         } catch (error) {
@@ -292,21 +310,21 @@ function Documentos() {
             "titulos_pl": "int_programa_labores"
         };
 
-        let absolutePath = "";
+        let dirPath = "";
         let sub_bloque_final = selectedBloque.sub_bloque;
 
         if (selectedBloque.path === "X") {
             if (!selectedSubtitulo.path) {
                 newErrors.subClasificacion = true;
             } else {
-                absolutePath = selectedSubtitulo.path;
+                dirPath = selectedSubtitulo.path;
                 sub_bloque_final = selectedSubtitulo.sub_bloque;
             }
         } else {
             if (!selectedBloque.path || selectedBloque.path === "") {
                 newErrors.clasificacion = true;
             } else {
-                absolutePath = selectedBloque.path;
+                dirPath = selectedBloque.path;
             }
         }
 
@@ -316,33 +334,37 @@ function Documentos() {
 
         if (!file) {
             newErrors.documento = true;
-        } else {
-            absolutePath = absolutePath + file.name;
         }
 
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length === 0) {
             const tabla = tablaMap[selectedBloque.tabla];
+            const safeFileName = file.name.replace(/\s+/g, "_");
+            const dirOnly = dirPath.endsWith("/") ? dirPath.slice(0, -1) : dirPath;
+            const fullPathForDb = dirOnly + "/" + safeFileName;
+
+            const uploadSuccess = await submitFile(dirOnly);
+            if (!uploadSuccess) {
+                window.mostrarAlertaGlobal("No se pudo subir el archivo al servidor. Revisa la conexion o el nombre del archivo.", "alert-danger");
+                return;
+            }
 
             const insertSuccess = await submitInsert(
                 tabla,
                 selectedBloque.value,
                 descripcion,
-                absolutePath,
+                fullPathForDb,
                 sub_bloque_final
             );
 
             if (insertSuccess) {
-                await submitFile(absolutePath);
-                // Limpiar formulario
                 setDescripcion("");
                 setFile(null);
                 setSelectedBloque({ value: "0", path: "", tabla: "", sub_bloque: "" });
                 setSelectedSubtitulo({ value: "0", path: "", sub_bloque: "" });
                 setShowSubClasificacion(false);
                 setErrors({});
-                // Recargar datos
                 obtenerTitulos(currentEnlace);
             }
         }
@@ -533,9 +555,9 @@ function Documentos() {
                                     value={selectedBloque.value}
                                 >
                                     <option value="0" path="">--Seleccione clasificación--</option>
-                                    {titulos.map(titulo => (
+                                    {titulos.map((titulo, idx) => (
                                         <option
-                                            key={titulo.id_bloque}
+                                            key={titulo.id || `t-${titulo.id_bloque}-${idx}`}
                                             className="t-nt"
                                             sub_bloque={titulo.sub_bloque}
                                             tabla={currentEnlace}
@@ -577,9 +599,9 @@ function Documentos() {
                                         onChange={handleSubtituloChange}
                                     >
                                         <option value="0" path="">--Seleccione sub clasificación--</option>
-                                        {subtitulos.map(sub => (
+                                        {subtitulos.map((sub, idx) => (
                                             <option
-                                                key={sub.id_bloque}
+                                                key={sub.id || `s-${sub.id_bloque}-${idx}`}
                                                 className="sub-nt"
                                                 sub_bloque={sub.sub_bloque}
                                                 path={sub.root}

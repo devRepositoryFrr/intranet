@@ -252,28 +252,41 @@
   animation: alertSlideIn 0.3s ease-out;
 }
 
-.alert-warning {
-  background-color: #fff3cd;
-  border-color: #ffeaa7;
-  color: #856404;
+/* Paleta guinda institucional CONAVI (#9F2241) */
+.alert-success {
+  background: linear-gradient(135deg, #9F2241 0%, #B8284C 100%);
+  border-color: #7B1A33;
+  color: #ffffff;
+  font-weight: 500;
 }
 
 .alert-danger {
-  background-color: #f8d7da;
-  border-color: #f5c6cb;
-  color: #721c24;
+  background: linear-gradient(135deg, #6E1A2E 0%, #8A1F39 100%);
+  border-color: #4F1320;
+  color: #ffffff;
+  font-weight: 500;
 }
 
-.alert-success {
-  background-color: #d4edda;
-  border-color: #c3e6cb;
-  color: #155724;
+.alert-warning {
+  background: linear-gradient(135deg, #C97B95 0%, #D49AB0 100%);
+  border-color: #B8587A;
+  color: #4A0E1E;
+  font-weight: 500;
 }
 
 .alert-info {
-  background-color: #d1ecf1;
-  border-color: #bee5eb;
-  color: #0c5460;
+  background: linear-gradient(135deg, #B8536B 0%, #C76D85 100%);
+  border-color: #9F3F58;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.alert button {
+  color: inherit !important;
+  opacity: 0.85;
+}
+.alert button:hover {
+  opacity: 1;
 }
 
 @keyframes alertSlideIn {

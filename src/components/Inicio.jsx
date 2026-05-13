@@ -296,8 +296,10 @@ function addEnlacesPl(bloque) {
                     "<li>" + val.descripcion + "</li>"
                 );
             } else {
+                var safeUrl = "../int/" + val.ubicacion.split("/").map(function (p) { return encodeURIComponent(p); }).join("/");
+                var downloadName = (val.ubicacion.split("/").pop() || val.descripcion);
                 $("#collapse-pl" + val.id_bloque).append(
-                    "<li style='margin-left: 50px;'><a href='../int/" + val.ubicacion + "' target='_blank'>" + val.descripcion + "</a></li>"
+                    "<li style='margin-left: 50px;'><a href='" + safeUrl + "' target='_blank' download='" + downloadName + "'>" + val.descripcion + "</a></li>"
                 );
             }
         });

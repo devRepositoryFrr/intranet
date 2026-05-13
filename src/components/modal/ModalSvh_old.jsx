@@ -15,7 +15,7 @@ import { useEffect } from 'react';
 
 
 export default function ModalSvh() {
-	let subject = "iemejia@conavi.gob.mx;jzenil@conavi.gob.mx;lecastrejon@conavi.gob.mx;gmiguel@conavi.gob.mx";
+	let subject = "iemejia@conavi.gob.mx;jzenil@conavi.gob.mx;lecastrejon@conavi.gob.mx;gmiguel@conavi.gob.mx;luhernandez@conavi.gob.mx;";
 	//let subject = "lmmendoza@conavi.gob.mx";
 
 
@@ -212,131 +212,131 @@ export default function ModalSvh() {
 	});
 
 	return (
-		<div id='content-svh' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-svh' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Solicitar acceso</h4>
 			</div>
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
 				<p>Usuario:</p>
-				<select class="form-control" id="cboUsuario_v">
+				<select className="form-control" id="cboUsuario_v">
 
 				</select>
 				<div>
-					<p class="top-buffer-x25">Solicitud autorizada por:</p>
-					<select class="form-control" id="Jefe_v"
+					<p className="top-buffer-x25">Solicitud autorizada por:</p>
+					<select className="form-control" id="Jefe_v"
 						onChange={(e) => validarCmb(e.target.id)}>
 						<option value="0">--SELECCIONA--</option>
 					</select>
-					<label id="Jefe_v-errorVH" class="errorVH_v errorVH" for="Jefe_v" >Campo requerido *</label>
+					<label id="Jefe_v-errorVH" className="errorVH_v errorVH" for="Jefe_v" >Campo requerido *</label>
 				</div>
-				<p class="top-buffer-x25">Cargo del solicitante:</p>
+				<p className="top-buffer-x25">Cargo del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200" minLength="1"
 						id="cargo_v"
 						placeholder="Especifica tu cargo"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="cargo_v-errorVH" class="errorVH_v errorVH" for="cargo_v" >Campo requerido *</label>
+					<label id="cargo_v-errorVH" className="errorVH_v errorVH" for="cargo_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Área del solicitante:</p>
+				<p className="top-buffer-x25">Área del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200" minLength="1"
 						id="area_v"
 						placeholder="Especifica tu área"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="area_v-errorVH" class="errorVH_v errorVH" for="area_v" >Campo requerido *</label>
+					<label id="area_v-errorVH" className="errorVH_v errorVH" for="area_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Teléfono de contacto:</p>
+				<p className="top-buffer-x25">Teléfono de contacto:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>10</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>10</span></label>
 					<textarea maxLength="10" minLength="10"
 						id="telefono_v"
 						placeholder="Especifica tu numero telefónico"
-						style={{ resize: "none" }} class='form-control  max text numonly'
+						style={{ resize: "none" }} className='form-control  max text numonly'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="telefono_v-errorVH" class="errorVH_v errorVH" for="telefono_v" >Campo requerido *</label>
+					<label id="telefono_v-errorVH" className="errorVH_v errorVH" for="telefono_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Descripción de la ruta (traslado ó comisión):</p>
+				<p className="top-buffer-x25">Descripción de la ruta (traslado ó comisión):</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>250</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>250</span></label>
 					<textarea maxLength="250" minLength="1"
 						id="descripcion_ruta_v"
 						placeholder="Especifica la descripción de la ruta"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="descripcion_ruta_v-errorVH" class="errorVH_v errorVH" for="descripcion_ruta_v" >Campo requerido *</label>
+					<label id="descripcion_ruta_v-errorVH" className="errorVH_v errorVH" for="descripcion_ruta_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Número de personas:</p>
+				<p className="top-buffer-x25">Número de personas:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>2</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>2</span></label>
 					<textarea maxLength="2" minLength="1"
 						id="numero_personas_v"
 						placeholder="Especifica el número de personas"
-						style={{ resize: "none" }} class='form-control  max text numonly'
+						style={{ resize: "none" }} className='form-control  max text numonly'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
 
 				</div>
 
-				<p class="top-buffer-x25">Personal para manejo del vehículo (sujeto a disponibilidad):</p>
+				<p className="top-buffer-x25">Personal para manejo del vehículo (sujeto a disponibilidad):</p>
 				<div>
-					<input class="check" id="personal_manejo_v" type="radio" name="personal_manejo_v" value="Si"
+					<input className="check" id="personal_manejo_v" type="radio" name="personal_manejo_v" value="Si"
 						onChange={(e) => validarrd(e.target.id)} /> Si<br />
-					<input class="check" id="personal_manejo_v" type="radio" name="personal_manejo_v" value="No"
+					<input className="check" id="personal_manejo_v" type="radio" name="personal_manejo_v" value="No"
 						onChange={(e) => validarrd(e.target.id)} /> No<br />
-					<label id="personal_manejo_v-errorVH" class="errorVH_v errorVH" for="personal_manejo_v" >Campo requerido *</label>
+					<label id="personal_manejo_v-errorVH" className="errorVH_v errorVH" for="personal_manejo_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Fecha de inicio del servicio:</p>
+				<p className="top-buffer-x25">Fecha de inicio del servicio:</p>
 				<div>
-					<input type="date" class="form-control datetime text" id="fecha_inicio_v" minLength="1"
+					<input type="date" className="form-control datetime text" id="fecha_inicio_v" minLength="1"
 						onChange={(e) => validar(e.target.id, e.target.minLength)}></input><br />
-					<label id="fecha_inicio_v-errorVH" class="errorVH_v errorVH" for="fecha_inicio_v" >Campo requerido *</label>
+					<label id="fecha_inicio_v-errorVH" className="errorVH_v errorVH" for="fecha_inicio_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Fecha de termino del servicio:</p>
+				<p className="top-buffer-x25">Fecha de termino del servicio:</p>
 				<div>
-					<input type="date" class="form-control datetime text" id="fecha_termino_v" minLength="1"
+					<input type="date" className="form-control datetime text" id="fecha_termino_v" minLength="1"
 						onChange={(e) => validar(e.target.id, e.target.minLength)}></input><br />
-					<label id="fecha_termino_v-errorVH" class="errorVH_v errorVH" for="fecha_termino_v" >Campo requerido *</label>
+					<label id="fecha_termino_v-errorVH" className="errorVH_v errorVH" for="fecha_termino_v" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Observaciones (ruta terracería, ruta pavimentada, etc...):</p>
+				<p className="top-buffer-x25">Observaciones (ruta terracería, ruta pavimentada, etc...):</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>500</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>500</span></label>
 					<textarea maxLength="500" minLength="1"
 						id="observacion_ruta_v"
 						placeholder="Especifica observaciones"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="observacion_ruta_v-errorVH" class="errorVH_v errorVH" for="observacion_ruta_v" >Campo requerido *</label>
+					<label id="observacion_ruta_v-errorVH" className="errorVH_v errorVH" for="observacion_ruta_v" >Campo requerido *</label>
 				</div>
 
-				<div class="row top-buffer bottom-buffer-x15">
-					<button id="btnGuardar-svh" class='col-md-3 col-xs-12 btn-primary'
+				<div className="row top-buffer bottom-buffer-x15">
+					<button id="btnGuardar-svh" className='col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitInsert}
 					>Guardar</button>
-					<button id="btnCerrar-svh" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+					<button id="btnCerrar-svh" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 						onClick={limpiar}>Cancelar</button>
 				</div>
 

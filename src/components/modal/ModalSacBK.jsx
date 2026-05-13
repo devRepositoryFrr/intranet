@@ -204,14 +204,14 @@ export default function ModalSac() {
 
 
 	return (
-		<div id='content-sac' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-sac' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Solicitar acceso</h4>
 			</div>
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
 				<p>Usuario:</p>
-				<select class="form-control" id="cboUsuario_s">
+				<select className="form-control" id="cboUsuario_s">
 
 				</select>
 
@@ -252,90 +252,90 @@ export default function ModalSac() {
 					</textarea>
 					<label id="email_visitante-errorSAC" class="errorSAC_s errorSAC" for="email_visitante" >Campo requerido *</label>
 				</div>*/}
-				<p class="top-buffer-x25">Telefono de contacto del solicitante:</p>
+				<p className="top-buffer-x25">Telefono de contacto del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>10</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>10</span></label>
 					<textarea maxLength="10" minLength="10"
 						id="celular_visitante"
 						placeholder="Especifica el número telefonico del solicitante"
-						style={{ resize: "none" }} class='form-control  max text numonly'
+						style={{ resize: "none" }} className='form-control  max text numonly'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="celular_visitante-errorSAC" class="errorSAC_s errorSAC" for="celular_visitante" >Campo requerido *</label>
+					<label id="celular_visitante-errorSAC" className="errorSAC_s errorSAC" for="celular_visitante" >Campo requerido *</label>
 				</div>
 
 
-				<p class="top-buffer-x25">Nombre del visitante del solicitante:</p>
+				<p className="top-buffer-x25">Nombre del visitante del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 					<textarea maxLength="150" minLength="1"
 						id="nombre_visitante"
 						placeholder="Especifica el nombre del visitante del solicitante"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="nombre_visitante-errorSAC" class="errorSAC_s errorSAC" for="nombre_visitante" >Campo requerido *</label>
+					<label id="nombre_visitante-errorSAC" className="errorSAC_s errorSAC" for="nombre_visitante" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Fecha y hora de la visita:</p>
+				<p className="top-buffer-x25">Fecha y hora de la visita:</p>
 				<div>
-					<input type="datetime-local" class="form-control datetime text" id="fecha_visita" minLength="1"
+					<input type="datetime-local" className="form-control datetime text" id="fecha_visita" minLength="1"
 						onChange={(e) => validar(e.target.id, e.target.minLength)}></input><br />
-					<label id="fecha_visita-errorSAC" class="errorSAC_s errorSAC" for="fecha_visita" >Campo requerido *</label>
+					<label id="fecha_visita-errorSAC" className="errorSAC_s errorSAC" for="fecha_visita" >Campo requerido *</label>
 				</div>
-				<p class="top-buffer-x25">Área y piso que visita:</p>
+				<p className="top-buffer-x25">Área y piso que visita:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 					<textarea maxLength="150" minLength="1"
 						id="area_visita"
 						placeholder="Especifica área y piso que visita"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="area_visita-errorSAC" class="errorSAC_s errorSAC" for="area_visita" >Campo requerido *</label>
+					<label id="area_visita-errorSAC" className="errorSAC_s errorSAC" for="area_visita" >Campo requerido *</label>
 				</div>
 
 				
-				<p class="top-buffer-x25">Ingresa con vehículo:</p>
-				<div class="text-justify">
-					<input class="check" id="ingresa_vehiculo" type="radio" name="tipo_personal" value="Si"
+				<p className="top-buffer-x25">Ingresa con vehículo:</p>
+				<div className="text-justify">
+					<input className="check" id="ingresa_vehiculo" type="radio" name="tipo_personal" value="Si"
 						onChange={(e) => validarrd(e.target.id)} /> Si (esta sujeto a disponibilidad de espacios de estacionamiento)<br />
-					<input class="check" id="ingresa_vehiculo" type="radio" name="tipo_personal" value="No"
+					<input className="check" id="ingresa_vehiculo" type="radio" name="tipo_personal" value="No"
 						onChange={(e) => validarrd(e.target.id)} /> No<br />
-					<label id="ingresa_vehiculo-errorSAC" class="errorSAC_s errorSAC" for="ingresa_vehiculo" >Campo requerido *</label>
+					<label id="ingresa_vehiculo-errorSAC" className="errorSAC_s errorSAC" for="ingresa_vehiculo" >Campo requerido *</label>
 				</div>
-				<div class="ingresa_vehiculo hidden">
-					<p class="top-buffer-x25">Datos del vehículo (Marca, submarca, placas y color):</p>
+				<div className="ingresa_vehiculo hidden">
+					<p className="top-buffer-x25">Datos del vehículo (Marca, submarca, placas y color):</p>
 					<div>
-						<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+						<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 						<textarea maxLength="150" minLength="1"
 							id="datos_vehiculo"
 							placeholder="Especifica los datos del vehículo"
-							style={{ resize: "none" }} class='form-control  max text'
+							style={{ resize: "none" }} className='form-control  max text'
 							onChange={(e) => validar(e.target.id, e.target.minLength)}
 						>
 						</textarea>
-						<label id="datos_vehiculo-errorSAC" class="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_vehiculo" >Campo requerido *</label>
+						<label id="datos_vehiculo-errorSAC" className="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_vehiculo" >Campo requerido *</label>
 					</div>
 				</div>
-				<p class="top-buffer-x25">Observaciones:</p>
+				<p className="top-buffer-x25">Observaciones:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200" minLength="1"
 						id="observaciones_s"
 						placeholder="Especifica tus observaciones"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
 
 				</div>
 				<br></br>
-				<div  class="alert alert-info" style={{ textAlign: "justify" }}>
-					<p class="p-center"><strong>Nota:</strong></p>
+				<div  className="alert alert-info" style={{ textAlign: "justify" }}>
+					<p className="p-center"><strong>Nota:</strong></p>
 					<p id="nota_1">Para brindar el servicio de acceso de manera eficiente, <strong>se deberá solicitar con 1 día hábil de anticipación, en un horario de 09:00 a 19:00 horas;</strong> asimismo, se informa que no se permitirá el acceso los fines de semana, si no está plenamente justificado por el jefe inmediato del personal que acudirá; siempre y cuando se trate de temas de trabajo, además de enviar invariablemente la solicitud en tiempo y forma.</p>
 				</div>
 
@@ -350,12 +350,12 @@ export default function ModalSac() {
 				</div>
 */}
 																	
-			<div class="row top-buffer bottom-buffer-x15">
-					<button id="btnGuardar-sac" class='col-md-3 col-xs-12 btn-primary'
+			<div className="row top-buffer bottom-buffer-x15">
+					<button id="btnGuardar-sac" className='col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitInsert}
 					>Guardar</button>
-					<button id="btnCerrar-sac" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+					<button id="btnCerrar-sac" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 						onClick={limpiar}>Cancelar</button>
 				</div>
 

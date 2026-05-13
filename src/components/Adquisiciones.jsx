@@ -2,7 +2,7 @@ import $, { each } from 'jquery';
 import Accesibilidad from './Accesibilidad'
 import GaleriaHeader from './GaleriaHeader'
 import { useEffect } from 'react';
-import Axios from 'axios';
+//import Axios from 'axios';
 import Alerta from './Alerta';
 import '../assets/css/scroll.css';
 import '../assets/css/navbar.css';
@@ -13,10 +13,10 @@ import '../assets/css/listas.css';
 import '../assets/css/datepicker.css';
 import '../assets/css/emergente.css';
 import '../assets/js/jquery.serializeToJSON'
-import Alerta_ from '../assets/js/Alerta.js';
+//import Alerta_ from '../assets/js/Alerta.js';
 import { getUserCredenciales } from '../utils/storage';
 import { Redirect, Link, useHistory } from "react-router-dom";
-import Inicio from './Inicio.jsx';
+//import Inicio from './Inicio.jsx';
  const user = getUserCredenciales();
 let modulo = "Galeria";
 let val = 0;
@@ -39,7 +39,7 @@ const load = () => {
 		$.each(user, function (key, val) {
 			$("#usr").text(val.nombre);
 		});
-		if ($('#navbarMainCollapse').length != 0) {
+		if ($('#navbarMainCollapse').length !== 0) {
 			clearInterval(refreshIntervalId);
 			$("#fmwk_gob").remove();
 		} else {
@@ -128,7 +128,7 @@ function Adquisiciones(props) {
 
 			} else {
 
-				if (Modulos[i] == "adms-doc") {
+				if (Modulos[i] === "adms-doc") {
 					is_restrict = "SI";
 				}
 
@@ -138,21 +138,23 @@ function Adquisiciones(props) {
 
 		if (!user) {
 
+
 			out();
 
-		} else if (user) {
+		} else if (user) {   
 			consultar()
 			load();
 		}
 
-	});
+	}); 
 
+  
 	return (
 		<div className="Inicio">
 			<header>
 
-				<div class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Accesibilidad />
 				<Alerta />
@@ -161,24 +163,27 @@ function Adquisiciones(props) {
 
 
 
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">Adquisiciones</Link></li>
-					</ol>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+    <li>
+        <Link to="/int/Inicio"><i className="icon icon-home"></i></Link>
+    </li>
+    <li className="enlace" onClick={inicio}>Inicio</li>
+    <li className="active">Adquisiciones</li> {/* No Link, solo texto */}
+</ol>
 
 
-					<div id="cont-files" class="row text-center">
+
+					<div id="cont-files" className="row text-center">
 
 					</div>
 				</div>
 
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

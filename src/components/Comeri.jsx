@@ -673,369 +673,369 @@ function Comeri(props) {
 			<div className="Inicio">
 				<header>
 
-					<div class="loading">
-						<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+					<div className="loading">
+						<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 					</div>
 
 					<Accesibilidad />
 					<Alerta />
 					<GaleriaHeader />
 
-					<div id="modal" class="modal">
+					<div id="modal" className="modal">
 						<ModalFile></ModalFile>
 					</div>
 
-					<div id="to_top" class="flotante" style={{ right: 10, zIndex: 20 }}>
-						<div class="enlace bottom-buffer">
-							<i onClick={() => scrollTop("bread")} style={{ fontSize: 25 }} class="fas fa-chevron-circle-up gold"></i>
+					<div id="to_top" className="flotante" style={{ right: 10, zIndex: 20 }}>
+						<div className="enlace bottom-buffer">
+							<i onClick={() => scrollTop("bread")} style={{ fontSize: 25 }} className="fas fa-chevron-circle-up gold"></i>
 						</div>
 					</div>
-					<div id="cont" class="container">
-						<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-						<ol id="bread" class="breadcrumb">
-							<li><a href=""><i class="icon icon-home"></i></a></li>
-							<li class="enlace" onClick={inicio}>Inicio</li>
-							<li class="active"><Link class="nav-link">Comeri</Link></li>
+					<div id="cont" className="container">
+						<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+						<ol id="bread" className="breadcrumb">
+							<li><a href=""><i className="icon icon-home"></i></a></li>
+							<li className="enlace" onClick={inicio}>Inicio</li>
+							<li className="active">Comeri</li>
 						</ol>
-						<div class="menu_comeri">
-							<div class="parrafo">
+						<div className="menu_comeri">
+							<div className="parrafo">
 								<h2 id="titulo">Comité de Mejora Regulatoria Interna</h2>
-								<hr class="red bottom-buffer"></hr>
+								<hr className="red bottom-buffer"></hr>
 
-								<p class="text-justify">El Comité de Mejora Regulatoria Interna de la Comisión Nacional de Vivienda, (COMERI), se establece en la CONAVI, como la instancia facultada para revisar y mejorar la regulación interna bajo criterios y elementos de simplificación y de calidad regulatoria, a fin de asegurar  la certeza jurídica y contribuir a incrementar la eficiencia y eficacia de la gestión gubernamental.</p>
-								<p class="text-justify">Para el cumplimiento de su objeto, el COMERI tiene las funciones siguientes:</p>
-								<p class="text-justify"><strong>I.</strong>     Acordar y coordinar acciones de mejora de las disposiciones, a efecto de contribuir a su calidad regulatoria, la reducción de cargas administrativas y al logro de los objetivos institucionales;</p>
-								<p class="text-justify"><strong>II.</strong>    Revisar de forma continua y programada, con la participación de las unidades administrativas competentes, todo el marco normativo interno vigente, para asegurar su calidad regulatoria y la disminución efectiva de cargas administrativas innecesarias, buscando su estandarización y congruencia con los objetivos institucionales y las facultades y atribuciones conferidas a la institución;</p>
-								<p class="text-justify"><strong>III.</strong>   Analizar y dictaminar con base en la Justificación Regulatoria, todos los proyectos normativos, a fin de contribuir a su calidad regulatoria, asegurando que sean eficaces, eficientes, consistentes y claros;</p>
-								<p class="text-justify"><strong>IV.</strong>   Discutir y recomendar cambios o modificaciones a las disposiciones de carácter general que inciden en la gestión interna de la CONAVI, y cuya emisión, reforma o abrogación sea competencia de otras instituciones o áreas normativas de la Administración Pública Federal;</p>
-								<p class="text-justify"><strong>V.</strong>    Difundir todas las disposiciones vigentes y los proyectos normativos, a través de la Normateca Interna, así como llevar a cabo acciones que garanticen que toda la regulación vigente está publicada de forma íntegra y completa por dicho medio;</p>
-								<p class="text-justify"><strong>VI.</strong>   Aprobar en su caso, los procedimientos específicos para recibir y dictaminar los proyectos normativos, así como para hacer las convocatorias respectivas y sesionar de forma electrónica o virtual;</p>
-								<p class="text-justify"><strong>VII.</strong>  Aprobar el Manual de Operación de la Normateca Interna; y</p>
-								<p class="text-justify"><strong>VIII.</strong> Las demás que le encomiende el Director General de la CONAVI.</p>
-								<p class="text-justify"></p>
-								<p class="text-justify gold"><strong>Normatividad que lo regula:</strong></p>
-								<p class="text-justify"></p>
-								<p class="text-justify"><em>ACUERDO de la Junta de Gobierno de la Comisión Nacional de Vivienda número JG-22-010212-260.1, por el que se aprueban las modificaciones al diverso J6-11-150509-122 por el que se crea el Comité de Mejora Regulatoria Interna, así como los Lineamientos por los que se establece el Proceso de Calidad Regulatoria en la Comisión Nacional de Vivienda.</em></p>
+								<p className="text-justify">El Comité de Mejora Regulatoria Interna de la Comisión Nacional de Vivienda, (COMERI), se establece en la CONAVI, como la instancia facultada para revisar y mejorar la regulación interna bajo criterios y elementos de simplificación y de calidad regulatoria, a fin de asegurar  la certeza jurídica y contribuir a incrementar la eficiencia y eficacia de la gestión gubernamental.</p>
+								<p className="text-justify">Para el cumplimiento de su objeto, el COMERI tiene las funciones siguientes:</p>
+								<p className="text-justify"><strong>I.</strong>     Acordar y coordinar acciones de mejora de las disposiciones, a efecto de contribuir a su calidad regulatoria, la reducción de cargas administrativas y al logro de los objetivos institucionales;</p>
+								<p className="text-justify"><strong>II.</strong>    Revisar de forma continua y programada, con la participación de las unidades administrativas competentes, todo el marco normativo interno vigente, para asegurar su calidad regulatoria y la disminución efectiva de cargas administrativas innecesarias, buscando su estandarización y congruencia con los objetivos institucionales y las facultades y atribuciones conferidas a la institución;</p>
+								<p className="text-justify"><strong>III.</strong>   Analizar y dictaminar con base en la Justificación Regulatoria, todos los proyectos normativos, a fin de contribuir a su calidad regulatoria, asegurando que sean eficaces, eficientes, consistentes y claros;</p>
+								<p className="text-justify"><strong>IV.</strong>   Discutir y recomendar cambios o modificaciones a las disposiciones de carácter general que inciden en la gestión interna de la CONAVI, y cuya emisión, reforma o abrogación sea competencia de otras instituciones o áreas normativas de la Administración Pública Federal;</p>
+								<p className="text-justify"><strong>V.</strong>    Difundir todas las disposiciones vigentes y los proyectos normativos, a través de la Normateca Interna, así como llevar a cabo acciones que garanticen que toda la regulación vigente está publicada de forma íntegra y completa por dicho medio;</p>
+								<p className="text-justify"><strong>VI.</strong>   Aprobar en su caso, los procedimientos específicos para recibir y dictaminar los proyectos normativos, así como para hacer las convocatorias respectivas y sesionar de forma electrónica o virtual;</p>
+								<p className="text-justify"><strong>VII.</strong>  Aprobar el Manual de Operación de la Normateca Interna; y</p>
+								<p className="text-justify"><strong>VIII.</strong> Las demás que le encomiende el Director General de la CONAVI.</p>
+								<p className="text-justify"></p>
+								<p className="text-justify gold"><strong>Normatividad que lo regula:</strong></p>
+								<p className="text-justify"></p>
+								<p className="text-justify"><em>ACUERDO de la Junta de Gobierno de la Comisión Nacional de Vivienda número JG-22-010212-260.1, por el que se aprueban las modificaciones al diverso J6-11-150509-122 por el que se crea el Comité de Mejora Regulatoria Interna, así como los Lineamientos por los que se establece el Proceso de Calidad Regulatoria en la Comisión Nacional de Vivienda.</em></p>
 
-								<small onClick={(e) => parrafo("1")} class="gold enlace">Ir a módulos operativos <i class="fas fa-arrow-circle-right gold" ></i></small>
+								<small onClick={(e) => parrafo("1")} className="gold enlace">Ir a módulos operativos <i className="fas fa-arrow-circle-right gold" ></i></small>
 							</div>
-							<div class="hidden operativos">
+							<div className="hidden operativos">
 
 
-								<div class="row">
+								<div className="row">
 									<div style={{ padding: 20 }}>
 										<h2 id="titulo">Módulos operativos</h2>
-										<hr class="red bottom-buffer"></hr>
+										<hr className="red bottom-buffer"></hr>
 									</div>
-									<div onClick={(e) => mostrar("md-pn")} id="" class="col-md-3 bottom-buffer open-pn">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-project-diagram gold"></i>
-											<p class="card-tittle red">Agregar Proyectos Normativos</p>
+									<div onClick={(e) => mostrar("md-pn")} id="" className="col-md-3 bottom-buffer open-pn">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-project-diagram gold"></i>
+											<p className="card-tittle red">Agregar Proyectos Normativos</p>
 										</div>
 									</div>
 
 
-									<div onClick={(e) => mostrar("md-sc")} id="" class="col-md-3 bottom-buffer open-sc">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-handshake gold"></i>
-											<p class="card-tittle red">Agregar Sesiones</p>
+									<div onClick={(e) => mostrar("md-sc")} id="" className="col-md-3 bottom-buffer open-sc">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-handshake gold"></i>
+											<p className="card-tittle red">Agregar Sesiones</p>
 										</div>
 									</div>
 
-									<div onClick={(e) => mostrar("md-pa")} id="" class="col-md-3 bottom-buffer open-pa">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-book-open gold"></i>
-											<p class="card-tittle red">Agregar Proyecto de Actas</p>
+									<div onClick={(e) => mostrar("md-pa")} id="" className="col-md-3 bottom-buffer open-pa">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-book-open gold"></i>
+											<p className="card-tittle red">Agregar Proyecto de Actas</p>
 										</div>
 									</div>
 
-									<div onClick={(e) => mostrar("md-ap")} id="" class="col-md-3 bottom-buffer open-ap">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-check-double gold"></i>
-											<p class="card-tittle red">Agregar Actas aprobadas</p>
+									<div onClick={(e) => mostrar("md-ap")} id="" className="col-md-3 bottom-buffer open-ap">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-check-double gold"></i>
+											<p className="card-tittle red">Agregar Actas aprobadas</p>
 										</div>
 									</div>
 								</div>
-								<div class="row">
+								<div className="row">
 									<div style={{ padding: 20 }}>
 										<h2 id="titulo">Consulta</h2>
-										<hr class="red bottom-buffer"></hr>
+										<hr className="red bottom-buffer"></hr>
 									</div>
-									<div id="" class="col-md-3 bottom-buffer" onClick={verPn}>
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-project-diagram gold"></i>
-											<p class="card-tittle red">Consultar Proyectos Normativos</p>
+									<div id="" className="col-md-3 bottom-buffer" onClick={verPn}>
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-project-diagram gold"></i>
+											<p className="card-tittle red">Consultar Proyectos Normativos</p>
 										</div>
 									</div>
 
 
-									<div id="" class="col-md-3 bottom-buffer" onClick={verCs}>
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-handshake gold"></i>
-											<p class="card-tittle red">Consultar Sesiones</p>
+									<div id="" className="col-md-3 bottom-buffer" onClick={verCs}>
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-handshake gold"></i>
+											<p className="card-tittle red">Consultar Sesiones</p>
 										</div>
 									</div>
 
 
 
-									<div id="" class="col-md-3 bottom-buffer" onClick={verPa}>
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-book-open gold"></i>
-											<p class="card-tittle red">Consultar Proyecto de Actas</p>
+									<div id="" className="col-md-3 bottom-buffer" onClick={verPa}>
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-book-open gold"></i>
+											<p className="card-tittle red">Consultar Proyecto de Actas</p>
 										</div>
 									</div>
 
 
-									<div id="" class="col-md-3 bottom-buffer" onClick={verAp}>
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-check-double gold"></i>
-											<p class="card-tittle red">Consultar Actas aprobadas</p>
+									<div id="" className="col-md-3 bottom-buffer" onClick={verAp}>
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-check-double gold"></i>
+											<p className="card-tittle red">Consultar Actas aprobadas</p>
 										</div>
 									</div>
 									{/*
 									<h2 id="titulo">Comentarios</h2>
-									<hr class="red bottom-buffer"></hr>
+									<hr className="red bottom-buffer"></hr>
 
-									<div id="" class="col-md-3 bottom-buffer">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-comments gold"></i>
-											<p class="card-tittle red">Comentar Proyecto de Actas</p>
+									<div id="" className="col-md-3 bottom-buffer">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-comments gold"></i>
+											<p className="card-tittle red">Comentar Proyecto de Actas</p>
 										</div>
 									</div>
 
 
-									<div id="" class="col-md-3 bottom-buffer">
-										<div class="card">
-											<i style={{ fontSize: 45 }} class="fas fa-comment-alt gold"></i>
-											<p class="card-tittle red">Comentar Proyectos Normativos</p>
+									<div id="" className="col-md-3 bottom-buffer">
+										<div className="card">
+											<i style={{ fontSize: 45 }} className="fas fa-comment-alt gold"></i>
+											<p className="card-tittle red">Comentar Proyectos Normativos</p>
 										</div>
 									</div>
 								*/}
 								</div>
-								<small onClick={(e) => parrafo("2")} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
+								<small onClick={(e) => parrafo("2")} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
 							</div>
 						</div>
 
-						<div class="modulos">
-							<div class="md-pn hidden form-border open-pn">
+						<div className="modulos">
+							<div className="md-pn hidden form-border open-pn">
 
 								<h2 id="titulo">Agregar Proyectos Normativos</h2>
-								<hr class="red bottom-buffer"></hr>
+								<hr className="red bottom-buffer"></hr>
 
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
 
-								<p class="top-buffer-x25">Proyecto Normativo:</p>
+								<p className="top-buffer-x25">Proyecto Normativo:</p>
 								<div>
-									<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+									<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 									<textarea maxLength="200" minLength="1"
 										id="descripcion_pn"
 										placeholder="Especifica el nombre del proyecto normativo"
-										style={{ resize: "none" }} class='form-control  max text'
+										style={{ resize: "none" }} className='form-control  max text'
 										onChange={(e) => validar(e.target.id, e.target.minLength)}
 									>
 									</textarea>
-									<label id="descripcion_pn-error" class="error_pn error" for="descripcion_pn" >Campo requerido *</label>
+									<label id="descripcion_pn-error" className="error_pn error" htmlFor="descripcion_pn" >Campo requerido *</label>
 								</div>
 
-								<p class="top-buffer-x25">Archivo:</p>
-								<input accept="application/pdf" id="archivo_pn" type="file" class="form-control" onClick={(e) => validarArchivo(e.target.id)} />
-								<label id="archivo_pn-error" class="error_pn error" for="archivo_pn" >Campo requerido *</label>
+								<p className="top-buffer-x25">Archivo:</p>
+								<input accept="application/pdf" id="archivo_pn" type="file" className="form-control" onClick={(e) => validarArchivo(e.target.id)} />
+								<label id="archivo_pn-error" className="error_pn error" htmlFor="archivo_pn" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Alta:</p>
-								<input type="date" class="form-control datetime text" id="fecha_inicio_pn" minLength="1"
+								<p className="top-buffer-x25">Fecha Alta:</p>
+								<input type="date" className="form-control datetime text" id="fecha_inicio_pn" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_inicio_pn-error" class="error_pn error" for="fecha_inicio_pn" >Campo requerido *</label>
+								<label id="fecha_inicio_pn-error" className="error_pn error" htmlFor="fecha_inicio_pn" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Vencimiento:</p>
-								<input type="date" class="form-control datetime text" id="fecha_fin_pn" minLength="1"
+								<p className="top-buffer-x25">Fecha Vencimiento:</p>
+								<input type="date" className="form-control datetime text" id="fecha_fin_pn" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_fin_pn-error" class="error_pn error" for="fecha_fin_pn" >Campo requerido *</label>
+								<label id="fecha_fin_pn-error" className="error_pn error" htmlFor="fecha_fin_pn" >Campo requerido *</label>
 								<div>
-									<button onClick={(e) => submitInsert("1")} class="top-buffer btn btn-primary" >Guardar</button>
+									<button onClick={(e) => submitInsert("1")} className="top-buffer btn btn-primary" >Guardar</button>
 								</div>
 							</div>
-							<div class="md-sc hidden form-border open-sc">
+							<div className="md-sc hidden form-border open-sc">
 								<h2 id="titulo">Agregar Sesiones</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
 
-								<p class="top-buffer-x25">Nombre de la Sesión:</p>
+								<p className="top-buffer-x25">Nombre de la Sesión:</p>
 								<div>
-									<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+									<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 									<textarea maxLength="200" minLength="1"
 										id="descripcion_sc"
 										placeholder="Especifica el nombre de la sesión"
-										style={{ resize: "none" }} class='form-control  max text'
+										style={{ resize: "none" }} className='form-control  max text'
 										onChange={(e) => validar(e.target.id, e.target.minLength)}
 									>
 									</textarea>
-									<label id="descripcion_sc-error" class="error_sc error" for="descripcion_sc" >Campo requerido *</label>
+									<label id="descripcion_sc-error" className="error_sc error" htmlFor="descripcion_sc" >Campo requerido *</label>
 								</div>
 
-								<p class="top-buffer-x25">Tipo Sesión:</p>
-								<select id="tipo_sesion_sc" class="form-control" onChange={(e) => validarCmb(e.target.id)}>
+								<p className="top-buffer-x25">Tipo Sesión:</p>
+								<select id="tipo_sesion_sc" className="form-control" onChange={(e) => validarCmb(e.target.id)}>
 									<option value="0">--SELECCIONA--</option>
 									<option value="1">ORDINARIA</option>
 									<option value="2">EXTRAORDINARIA</option>
 								</select>
-								<label id="tipo_sesion_sc-error" class="error_sc error" for="tipo_sesion_sc" >Campo requerido *</label>
+								<label id="tipo_sesion_sc-error" className="error_sc error" htmlFor="tipo_sesion_sc" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Archivo:</p>
-								<input accept="application/pdf" id="archivo_sc" type="file" class="form-control" onClick={(e) => validarArchivo(e.target.id)} />
-								<label id="archivo_sc-error" class="error_sc error" for="archivo_sc" >Campo requerido *</label>
+								<p className="top-buffer-x25">Archivo:</p>
+								<input accept="application/pdf" id="archivo_sc" type="file" className="form-control" onClick={(e) => validarArchivo(e.target.id)} />
+								<label id="archivo_sc-error" className="error_sc error" htmlFor="archivo_sc" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Alta:</p>
-								<input type="date" class="form-control datetime text" id="fecha_inicio_sc" minLength="1"
+								<p className="top-buffer-x25">Fecha Alta:</p>
+								<input type="date" className="form-control datetime text" id="fecha_inicio_sc" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_inicio_sc-error" class="error_cs error" for="fecha_inicio_sc" >Campo requerido *</label>
+								<label id="fecha_inicio_sc-error" className="error_cs error" htmlFor="fecha_inicio_sc" >Campo requerido *</label>
 								<div>
-									<button onClick={(e) => submitInsert("2")} class="top-buffer btn btn-primary" >Guardar</button>
+									<button onClick={(e) => submitInsert("2")} className="top-buffer btn btn-primary" >Guardar</button>
 								</div>
 							</div>
-							<div class="md-pa hidden form-border open-pa">
+							<div className="md-pa hidden form-border open-pa">
 								<h2 id="titulo">Agregar Proyecto de Actas</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
 
-								<p class="top-buffer-x25">Sesión:</p>
-								<select id="sesion_pa" class="form-control" onChange={(e) => validarCmb(e.target.id)}>
+								<p className="top-buffer-x25">Sesión:</p>
+								<select id="sesion_pa" className="form-control" onChange={(e) => validarCmb(e.target.id)}>
 									<option value="0">--SELECCIONA--</option>
 								</select>
-								<label id="sesion_pa-error" class="error_pa error" for="sesion_pa" >Campo requerido *</label>
+								<label id="sesion_pa-error" className="error_pa error" htmlFor="sesion_pa" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Nombre del Proyecto de Acta:</p>
+								<p className="top-buffer-x25">Nombre del Proyecto de Acta:</p>
 								<div>
-									<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+									<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 									<textarea maxLength="200" minLength="1"
 										id="descripcion_pa"
 										placeholder="Especifica el nombre del proyecto de acta"
-										style={{ resize: "none" }} class='form-control  max text'
+										style={{ resize: "none" }} className='form-control  max text'
 										onChange={(e) => validar(e.target.id, e.target.minLength)}
 									>
 									</textarea>
-									<label id="descripcion_pa-error" class="error_pa error" for="descripcion_pa" >Campo requerido *</label>
+									<label id="descripcion_pa-error" className="error_pa error" htmlFor="descripcion_pa" >Campo requerido *</label>
 								</div>
 
-								<p class="top-buffer-x25">Archivo:</p>
-								<input accept="application/pdf" id="archivo_pa" type="file" class="form-control" onClick={(e) => validarArchivo(e.target.id)} />
-								<label id="archivo_pa-error" class="error_pa error" for="archivo_pa" >Campo requerido *</label>
+								<p className="top-buffer-x25">Archivo:</p>
+								<input accept="application/pdf" id="archivo_pa" type="file" className="form-control" onClick={(e) => validarArchivo(e.target.id)} />
+								<label id="archivo_pa-error" className="error_pa error" htmlFor="archivo_pa" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Alta:</p>
-								<input type="date" class="form-control datetime text" id="fecha_inicio_pa" minLength="1"
+								<p className="top-buffer-x25">Fecha Alta:</p>
+								<input type="date" className="form-control datetime text" id="fecha_inicio_pa" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_inicio_pa-error" class="error_pa error" for="fecha_inicio_pa" >Campo requerido *</label>
+								<label id="fecha_inicio_pa-error" className="error_pa error" htmlFor="fecha_inicio_pa" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Vencimiento:</p>
-								<input type="date" class="form-control datetime text" id="fecha_fin_pa" minLength="1"
+								<p className="top-buffer-x25">Fecha Vencimiento:</p>
+								<input type="date" className="form-control datetime text" id="fecha_fin_pa" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_fin_pa-error" class="error_pa error" for="fecha_fin_pa" >Campo requerido *</label>
+								<label id="fecha_fin_pa-error" className="error_pa error" htmlFor="fecha_fin_pa" >Campo requerido *</label>
 								<div>
-									<button onClick={(e) => submitInsert("3")} class="top-buffer btn btn-primary" >Guardar</button>
+									<button onClick={(e) => submitInsert("3")} className="top-buffer btn btn-primary" >Guardar</button>
 								</div>
 							</div>
-							<div class="md-ap hidden form-border open-ap">
+							<div className="md-ap hidden form-border open-ap">
 								<h2 id="titulo">Agregar Actas Aprobadas</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
 
-								<p class="top-buffer-x25">Sesión:</p>
-								<select id="sesion_ap" class="form-control" onChange={(e) => validarCmb(e.target.id)}>
+								<p className="top-buffer-x25">Sesión:</p>
+								<select id="sesion_ap" className="form-control" onChange={(e) => validarCmb(e.target.id)}>
 									<option value="0">--SELECCIONA--</option>
 								</select>
-								<label id="sesion_ap-error" class="error_ap error" for="sesion_ap" >Campo requerido *</label>
+								<label id="sesion_ap-error" className="error_ap error" htmlFor="sesion_ap" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Nombre de Acta:</p>
+								<p className="top-buffer-x25">Nombre de Acta:</p>
 								<div>
-									<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+									<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 									<textarea maxLength="200" minLength="1"
 										id="descripcion_ap"
 										placeholder="Especifica el nombre del acta"
-										style={{ resize: "none" }} class='form-control  max text'
+										style={{ resize: "none" }} className='form-control  max text'
 										onChange={(e) => validar(e.target.id, e.target.minLength)}
 									>
 									</textarea>
-									<label id="descripcion_ap-error" class="error_ap error" for="descripcion_ap" >Campo requerido *</label>
+									<label id="descripcion_ap-error" className="error_ap error" htmlFor="descripcion_ap" >Campo requerido *</label>
 								</div>
 
-								<p class="top-buffer-x25">Archivo:</p>
-								<input accept="application/pdf" id="archivo_ap" type="file" class="form-control" onClick={(e) => validarArchivo(e.target.id)} />
-								<label id="archivo_ap-error" class="error_ap error" for="archivo_ap" >Campo requerido *</label>
+								<p className="top-buffer-x25">Archivo:</p>
+								<input accept="application/pdf" id="archivo_ap" type="file" className="form-control" onClick={(e) => validarArchivo(e.target.id)} />
+								<label id="archivo_ap-error" className="error_ap error" htmlFor="archivo_ap" >Campo requerido *</label>
 
-								<p class="top-buffer-x25">Fecha Alta:</p>
-								<input type="date" class="form-control datetime text" id="fecha_inicio_ap" minLength="1"
+								<p className="top-buffer-x25">Fecha Alta:</p>
+								<input type="date" className="form-control datetime text" id="fecha_inicio_ap" minLength="1"
 									onChange={(e) => validar(e.target.id, e.target.minLength)}></input>
-								<label id="fecha_inicio_ap-error" class="error_ap error" for="fecha_inicio_ap" >Campo requerido *</label>
+								<label id="fecha_inicio_ap-error" className="error_ap error" htmlFor="fecha_inicio_ap" >Campo requerido *</label>
 								<div>
-									<button onClick={(e) => submitInsert("4")} class="top-buffer btn btn-primary" >Guardar</button>
+									<button onClick={(e) => submitInsert("4")} className="top-buffer btn btn-primary" >Guardar</button>
 								</div>
 							</div>
 
-							<div id="md-Vpn" class="md-Vpn form-border hidden">
+							<div id="md-Vpn" className="md-Vpn form-border hidden">
 								<h2 id="titulo">Consultar Proyectos Normativos</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
-								<div class="row" style={{ padding: 10 }}>
-									<ul id="uPn" class="responsive-table ul-responsive">
-										<li class="table-header">
-											<div class="col col-1">Descripción</div>
-											<div class="col col-2">Documento</div>
-											<div class="col col-3">Vigencia desde</div>
-											<div class="col col-4">Ver comentarios</div>
-											<div class="col col-5"></div>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
+								<div className="row" style={{ padding: 10 }}>
+									<ul id="uPn" className="responsive-table ul-responsive">
+										<li className="table-header">
+											<div className="col col-1">Descripción</div>
+											<div className="col col-2">Documento</div>
+											<div className="col col-3">Vigencia desde</div>
+											<div className="col col-4">Ver comentarios</div>
+											<div className="col col-5"></div>
 										</li>
 									</ul>
 
 								</div>
 							</div>
 
-							<div id="md-Vsc" class="md-Vsc form-border hidden">
+							<div id="md-Vsc" className="md-Vsc form-border hidden">
 								<h2 id="titulo">Consultar Sesiones</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
-								<div class="row" style={{ padding: 10 }}>
-									<ul id="uCs" class="responsive-table ul-responsive">
-										<li class="table-header">
-											<div class="col col-1">Sesión</div>
-											<div class="col col-2">Documento</div>
-											<div class="col col-3">Vigencia desde</div>
-											<div class="col col-4">Tipo</div>
-											<div class="col col-5"></div>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
+								<div className="row" style={{ padding: 10 }}>
+									<ul id="uCs" className="responsive-table ul-responsive">
+										<li className="table-header">
+											<div className="col col-1">Sesión</div>
+											<div className="col col-2">Documento</div>
+											<div className="col col-3">Vigencia desde</div>
+											<div className="col col-4">Tipo</div>
+											<div className="col col-5"></div>
 										</li>
 									</ul>
 
 								</div>
 							</div>
 
-							<div id="md-Vpa" class="md-Vpa form-border hidden">
+							<div id="md-Vpa" className="md-Vpa form-border hidden">
 								<h2 id="titulo">Consultar Proyecto de Actas</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
-								<div class="row" style={{ padding: 10 }}>
-									<ul id="uPa" class="responsive-table ul-responsive">
-										<li class="table-header">
-											<div class="col col-1">Sesion</div>
-											<div class="col col-2">Descripción</div>
-											<div class="col col-3">Vigencia</div>
-											<div class="col col-4">Ver Opiniones</div>
-											<div class="col col-5"></div>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
+								<div className="row" style={{ padding: 10 }}>
+									<ul id="uPa" className="responsive-table ul-responsive">
+										<li className="table-header">
+											<div className="col col-1">Sesion</div>
+											<div className="col col-2">Descripción</div>
+											<div className="col col-3">Vigencia</div>
+											<div className="col col-4">Ver Opiniones</div>
+											<div className="col col-5"></div>
 										</li>
 									</ul>
 
 								</div>
 							</div>
 
-							<div id="md-Vap" class="md-Vap form-border hidden">
+							<div id="md-Vap" className="md-Vap form-border hidden">
 								<h2 id="titulo">Consultar Actas Aprobadas</h2>
-								<hr class="red bottom-buffer"></hr>
-								<small onClick={ocultar} class="gold enlace"><i class="fas fa-undo-alt gold" ></i> Regresar</small>
-								<div class="row" style={{ padding: 10 }}>
-									<ul id="uAp" class="responsive-table ul-responsive">
-										<li class="table-header">
-											<div class="col col-1">Sesion</div>
-											<div class="col col-2">Descripción</div>
-											<div class="col col-3">Documento</div>
-											<div class="col col-4">Vigencia desde</div>
-											<div class="col col-5"></div>
+								<hr className="red bottom-buffer"></hr>
+								<small onClick={ocultar} className="gold enlace"><i className="fas fa-undo-alt gold" ></i> Regresar</small>
+								<div className="row" style={{ padding: 10 }}>
+									<ul id="uAp" className="responsive-table ul-responsive">
+										<li className="table-header">
+											<div className="col col-1">Sesion</div>
+											<div className="col col-2">Descripción</div>
+											<div className="col col-3">Documento</div>
+											<div className="col col-4">Vigencia desde</div>
+											<div className="col col-5"></div>
 										</li>
 									</ul>
 								</div>
@@ -1046,10 +1046,10 @@ function Comeri(props) {
 
 
 
-					<div class="colofon red-text text-center">
-						<div class="row row-fixed">
-							<div class="col-lg-12 my-auto showcase-text">
-								<p class="lead mb-0">
+					<div className="colofon red-text text-center">
+						<div className="row row-fixed">
+							<div className="col-lg-12 my-auto showcase-text">
+								<p className="lead mb-0">
 									Av.H.Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México.C.P.04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana @conavi.gob.mx
 								</p>
 							</div>

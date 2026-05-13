@@ -218,6 +218,12 @@ button {
 .dnet9 {
   content: url("../img/page/wallpaper_01_a_31_mayo.jpg");
 }
+.dnet10 {
+  content: url("../img/page/declaranet-abril_mayo_2026.jpg");
+}
+/*}.pConsejeras2026{
+content:url("../img/page/");
+}*/
 .mision-vision {
   content: url("../img/page/Misión visión Conavi.jpg");
 }
@@ -247,7 +253,9 @@ content:url("../img/page/VALORES CONAVI.jpg");
 .vision {
   content: url("../img/page/vision.png");
 }
-
+.visitaCNVI{
+ content : url("../img/page/invitacion.png");
+}
 
 .ca {
   width: 400px;
@@ -265,7 +273,7 @@ content:url("../img/page/VALORES CONAVI.jpg");
 /*Galería*/
 
 
-/**/
+
 
 .div-color {
   background: #eee6db;
@@ -530,6 +538,9 @@ html body {
   background-image: linear-gradient(10deg, #fff 0%, #fff 100%) !important;
   background-size: cover !important;
   background-attachment: fixed !important
+}
+.ConvocaCE{
+  content : url("../img/page/CONVOCATORIA_CE_2025.png");
 }
 
 

@@ -175,8 +175,8 @@ function IgualdadSustantiva(props) {
 		<div className="Inicio">
 			<header>
 
-				<div class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Accesibilidad />
 				<Alerta />
@@ -185,38 +185,38 @@ function IgualdadSustantiva(props) {
 
 
 
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">IgualdadSustantiva</Link></li>
-					</ol>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+    <li><a href=""><i className="icon icon-home"></i></a></li>
+    <li className="enlace" onClick={inicio}>Inicio</li>
+    <li className="active"><span className="nav-link">Igualdad Sustantiva</span></li>
+</ol>
 
-					<div class="flotante" style={{ right: 0, zIndex: 20 }}>
-						<div class="stat">
-							<span id="visitas" class="stat-count"><i class="fas fa-spinner fa-spin"></i></span>
-							<p class="stat-detail">Visitantes</p>
+					<div className="flotante" style={{ right: 0, zIndex: 20 }}>
+						<div className="stat">
+							<span id="visitas" className="stat-count"><i className="fas fa-spinner fa-spin"></i></span>
+							<p className="stat-detail">Visitantes</p>
 						</div>
 					</div>
 
 
 					
 
-					<div id="cont-mins" class="row top-buffer">
+					<div id="cont-mins" className="row top-buffer">
 
 					</div>
 
-					<div id="cont-files" class="row text-center top-buffer">
+					<div id="cont-files" className="row text-center top-buffer">
 
 					</div>
 
 				</div>
 
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

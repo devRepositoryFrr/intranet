@@ -285,18 +285,18 @@ $(document).ready(function() {
     /*------------------------------------------------------------------ESPACIO HORIZONTAL---------------------------------------------------*/
 
     $("#btnEh").click(function() {
-        if (hi == 0) {
+        if (hi === 0) {
             changeSpaceH(5);
             hi++;
-        } else if (hi == 1) {
+        } else if (hi ===1) {
             changeSpaceH(8);
             hi++;
 
-        } else if (hi == 2) {
+        } else if (hi === 2) {
             changeSpaceH(10);
             hi++;
 
-        } else if (hi == 3) {
+        } else if (hi === 3) {
             changeSpaceH(0);
             hi = 0;
         }
@@ -315,18 +315,18 @@ $(document).ready(function() {
     /*------------------------------------------------------------------ESPACIO VERTICAL-----------------------------------------------------*/
 
     $("#btnEv").click(function() {
-        if (hi == 0) {
+        if (hi === 0) {
             changeSpaceV("200%");
             hi++;
-        } else if (hi == 1) {
+        } else if (hi === 1) {
             changeSpaceV("300%");
             hi++;
 
-        } else if (hi == 2) {
+        } else if (hi === 2) {
             changeSpaceV("400%");
             hi++;
 
-        } else if (hi == 3) {
+        } else if (hi === 3) {
             changeSpaceV("inherit");
             hi = 0;
         }

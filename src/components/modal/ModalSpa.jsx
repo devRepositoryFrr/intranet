@@ -118,14 +118,14 @@ export default function ModalSpa() {
 	});
 
 	return (
-		<div id='content-spa' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-spa' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Detalle del ticket</h4>
 			</div>
 
-			<div class='modal-body' style={{ padding: 20, height: 500, overflowX: "auto", overflowY: "auto" }}>
-				<strong id="lbl_id" class="hidden"></strong>
+			<div className='modal-body' style={{ padding: 20, height: 500, overflowX: "auto", overflowY: "auto" }}>
+				<strong id="lbl_id" className="hidden"></strong>
 				<p>Fecha: <strong id="lbl_fecha"></strong></p>
 				<p>Usuario: <strong id="lbl_nombre"></strong></p>
 				<p>Email: <strong id="lbl_usuario"></strong></p>
@@ -135,7 +135,7 @@ export default function ModalSpa() {
 				<p>Status: <strong id="lbl_status"></strong></p>
 				<select
 					onChange={ValidarCampos}
-					class="form-control" id="cbo_id_status">
+					className="form-control" id="cbo_id_status">
 					<option value="">--Selecciona--</option>
 					<option value="C">Cerrado</option>
 					<option value="R">Rechazado</option>
@@ -144,7 +144,7 @@ export default function ModalSpa() {
 				<div id="datetimepicker_spa">
 					<FormControl id="datepi">
 						<MuiPickersUtilsProvider locale={deLocale} utils={DateFnsUtils} >
-							<KeyboardDatePicker class='form-control datepicker bottom-buffer-x15'
+							<KeyboardDatePicker className='form-control datepicker bottom-buffer-x15'
 								style={{ borderStyle: 'solid', borderWidth: 1 }}
 								disableToolbar
 								variant='inline'
@@ -161,32 +161,32 @@ export default function ModalSpa() {
 				</div>
 				<p>Observación: <strong id="lbl_observacion"></strong></p>
 				<div id="observacion">
-					<label style={{ fontSize: 12 }}>Caracteres restantes: <span class="crt-count" style={{ fontSize: 12 }}>500</span></label>
+					<label style={{ fontSize: 12 }}>Caracteres restantes: <span className="crt-count" style={{ fontSize: 12 }}>500</span></label>
 					<textarea
 						onChange={ValidarCampos}
 						maxLength="500"
 						name="soporte.txtdescripcion"
 						id="soporte_txtdescripcion"
 						retrieve="soporte_txtdescripcion"
-						style={{ resize: "none" }} class='form-control bottom-buffer-x15 max'
+						style={{ resize: "none" }} className='form-control bottom-buffer-x15 max'
 
 					>
 
 					</textarea>
 				</div>
 			</div>
-			<div class="modal-footer">
-					<button id="btnCerrado-spa_"  class='disable col-md-3 col-xs-12 btn-primary'
+			<div className="modal-footer">
+					<button id="btnCerrado-spa_"  className='disable col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitCierre}
 					>Cerrar</button>
 
-					<button id="btnAsignar-spa" class='col-md-3 col-xs-12 btn-primary'
+					<button id="btnAsignar-spa" className='col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitAsignacion}
 					>Asignar</button>
 
-					<button id="btnCerrar-spa" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+					<button id="btnCerrar-spa" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 						onClick={limpiar}>Salir</button>
 
 				</div>

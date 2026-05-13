@@ -1,4 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+﻿# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
 /node_modules
@@ -35,7 +35,6 @@ yarn-error.log*
 **/img
 **/ntf
 /RV ORGANIGRAMAS
-<<<<<<< HEAD
 public/1.jpg
 public/2.JPG
 public/3.jpg
@@ -1194,9 +1193,6 @@ nominas/2025/XML_11_14/2025_1_11_14_00800200.xml
 nominas/2025/XML_11_14/2025_1_11_14_00800201.xml
 nominas/2025/XML_11_14/2025_1_11_14_00800203.xml
 nominas/2025/XML_11_14/2025_1_11_14_00800207.xml
-=======
-/public
->>>>>>> 57a49983d632e7cdb149274f163d676a880a8a77
 nominas/2024/PDF_11_1/2024_1_11_1_00000490.Pdf
 nominas/2024/PDF_11_10/2024_1_11_10_00000495.Pdf
 nominas/2024/PDF_11_10/2024_1_11_10_00000496.Pdf

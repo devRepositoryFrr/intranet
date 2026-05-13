@@ -268,31 +268,31 @@ function CtrlAcceso(props) {
 		<div className="Inicio">
 			<header>
 
-				<div class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Accesibilidad />
 				<Alerta />
 				<GaleriaHeader />
 
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">Control de Acceso</Link></li>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+						<li><a href=""><i className="icon icon-home"></i></a></li>
+						<li className="enlace" onClick={inicio}>Inicio</li>
+						<li className="active"><Link className="nav-link">Control de Acceso</Link></li>
 					</ol>
 
-					<div class="flotante" style={{ right: 0, zIndex: 20 }}>
-						<div class="stat">
-							<span id="visitas" class="stat-count"><i class="fas fa-spinner fa-spin"></i></span>
-							<p class="stat-detail">Visitantes</p>
+					<div className="flotante" style={{ right: 0, zIndex: 20 }}>
+						<div className="stat">
+							<span id="visitas" className="stat-count"><i className="fas fa-spinner fa-spin"></i></span>
+							<p className="stat-detail">Visitantes</p>
 						</div>
 					</div>
-					<div class="col-md-6">
-						<div class="form-group">
-							<label class="control-label" for="cmbMes">Mes:</label>
-							<select class="input-sm form-control" id="cmbMes"
+					<div className="col-md-6">
+						<div className="form-group">
+							<label className="control-label" for="cmbMes">Mes:</label>
+							<select className="input-sm form-control" id="cmbMes"
 								onChange={(e) => chMes(e.target.id)}>
 								<option value="0">--SELECCIONA--</option>
 								<option value="1">Enero</option>
@@ -312,12 +312,12 @@ function CtrlAcceso(props) {
 						</div>
 					</div>
 
-					<a href='https://sistemaintegral.conavi.gob.mx:81/api/rep_materiales/sp_get_Sacceso' target={"_blank"} type='button' ><i class="fa fa-download btn btn-primary pull-right " aria-hidden="true" ></i></a>
+					<a href='https://sistemaintegral.conavi.gob.mx:81/api/rep_materiales/sp_get_Sacceso' target={"_blank"} type='button' ><i className="fa fa-download btn btn-primary pull-right " aria-hidden="true" ></i></a>
 
 
-					<table class="table-bordered table-detail  center " id="tblAcceso" style={{ width: "100%" }} >
+					<table className="table-bordered table-detail  center " id="tblAcceso" style={{ width: "100%" }} >
 						<thead>
-							<tr class="">
+							<tr className="">
 
 								<th>Fecha</th>
 								<th>Email</th>
@@ -333,10 +333,10 @@ function CtrlAcceso(props) {
 				</div>
 
 
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

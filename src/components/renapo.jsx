@@ -167,8 +167,8 @@ function Renapo(props) {
 			<div className="Inicio">
 				<header>
 
-					<div class="loading">
-						<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+					<div className="loading">
+						<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 					</div>
 					<Accesibilidad />
 					<Alerta />
@@ -177,12 +177,12 @@ function Renapo(props) {
 
 
 
-					<div id="cont" class="container">
-						<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-						<ol id="bread" class="breadcrumb">
-							<li><a href=""><i class="icon icon-home"></i></a></li>
-							<li class="enlace" onClick={inicio}>Inicio</li>
-							<li class="active"><Link class="nav-link">Galería</Link></li>
+					<div id="cont" className="container">
+						<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+						<ol id="bread" className="breadcrumb">
+							<li><a href=""><i className="icon icon-home"></i></a></li>
+							<li className="enlace" onClick={inicio}>Inicio</li>
+							<li className="active"><Link className="nav-link">Galería</Link></li>
 						</ol>
 
 
@@ -190,8 +190,8 @@ function Renapo(props) {
 							<table id="resultado">
 
 							</table>
-							<div id="galeria" class="row container" style={{ margin: 0 }}>
-								<button class="btn btn-primary" onClick={consultar}>consultar</button>
+							<div id="galeria" className="row container" style={{ margin: 0 }}>
+								<button className="btn btn-primary" onClick={consultar}>consultar</button>
 							</div>
 
 
@@ -199,64 +199,64 @@ function Renapo(props) {
 
 						<div style={{ textAlign: "center" }}>
 
-                                   <i class="fas fa-user-tie  top-buffer"></i>
+                                   <i className="fas fa-user-tie  top-buffer"></i>
                                    <h4>REPRESENTANTE LEGAL</h4>
                                    <p>Legal</p>
 
-                                   <i class="fas fa-map-marker-alt  top-buffer"></i>
+                                   <i className="fas fa-map-marker-alt  top-buffer"></i>
                                    <h4>DOMICILIO FISCAL</h4>
                                    <p>Dirección</p>
 
-                                   <div class="row top-buffer">
-                                        <div class="col-md-6">
-                                             <i class="fas fa-users"></i>
+                                   <div className="row top-buffer">
+                                        <div className="col-md-6">
+                                             <i className="fas fa-users"></i>
                                              <h6>CAPACIDAD TÉCNICA</h6>
                                              <p>500</p>
                                         </div>
-                                        <div class="col-md-6">
-                                             <i class="fas fa-home"></i>
+                                        <div className="col-md-6">
+                                             <i className="fas fa-home"></i>
                                              <h6>AVANCE DE OBRA</h6>
                                              <p>200/1500</p>
                                         </div>
                                    </div>
-                                   <i class="fas fa-exclamation-circle  top-buffer"></i>
+                                   <i className="fas fa-exclamation-circle  top-buffer"></i>
                                    <h4>SANCIONES</h4>
-                                   <div class="row">
-                                        <div class="col-md-1">
+                                   <div className="row">
+                                        <div className="col-md-1">
                                         </div>
-                                        <div class="col-md-2">
+                                        <div className="col-md-2">
                                              <h6>AT</h6>
                                              <p>0</p>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div className="col-md-2">
                                              <h6>OEO</h6>
                                              <p>0</p>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div className="col-md-2">
                                              <h6>OEOP</h6>
                                              <p>0</p>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div className="col-md-2">
                                              <h6>VO</h6>
                                              <p>0</p>
                                         </div>
-                                        <div class="col-md-2">
+                                        <div className="col-md-2">
                                              <h6>SUP</h6>
                                              <p>0</p>
                                         </div>
-                                        <div class="col-md-1">
+                                        <div className="col-md-1">
                                         </div>
                                    </div>
-                                   <i class="fas fa-credit-card top-buffer"></i>
+                                   <i className="fas fa-credit-card top-buffer"></i>
                                    <h4>DATOS BANCARIOS</h4>
-                                   <div class="row">
-                                        <div class="col-md-6">
-                                             <i class="fas fa-university"></i>
+                                   <div className="row">
+                                        <div className="col-md-6">
+                                             <i className="fas fa-university"></i>
                                              <h6>BANCO</h6>
                                              <p>BBVA</p>
                                         </div>
-                                        <div class="col-md-6">
-                                             <i class="fas fa-globe"></i>
+                                        <div className="col-md-6">
+                                             <i className="fas fa-globe"></i>
                                              <h6>CUENTA CLABE</h6>
                                              <p>XXXXXXXXXXXXXXXX</p>
                                         </div>
@@ -264,10 +264,10 @@ function Renapo(props) {
                               </div>
 					</div>
 
-					<div class="colofon red-text text-center">
-						<div class="row row-fixed">
-							<div class="col-lg-12 my-auto showcase-text">
-								<p class="lead mb-0">
+					<div className="colofon red-text text-center">
+						<div className="row row-fixed">
+							<div className="col-lg-12 my-auto showcase-text">
+								<p className="lead mb-0">
 									Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 								</p>
 							</div>

@@ -23,7 +23,20 @@ import { getUserCredenciales } from '../../utils/storage';
         }
 
 export default function ModalBt() {
-	var mail_ =(JSON.parse(localStorage.getItem('credenciales'))==null)?JSON.parse('[{"email":"notLoged","nombre":""}]'):mail_ = JSON.parse(localStorage.getItem('credenciales'));
+	let mail_ = [{ email: "notLoged", nombre: "" }]; // valor por defecto
+
+try {
+  const cred = localStorage.getItem('credenciales');
+  if (cred) {
+    const parsed = JSON.parse(cred);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      mail_ = parsed;
+    }
+  }
+} catch (err) {
+  console.error("Error parsing credenciales:", err);
+}
+
 	
 		
 	
@@ -345,6 +358,7 @@ export default function ModalBt() {
 
 	const limpiar = () => {
 		$("#modal").css("display", "none");
+		$("#cboUsuario").empty();
 		$("#cboHinicio option[value=0]").prop('selected', true);
 		$("#cboHtermino option[value=0]").prop('selected', true);
 		$("#cboSala option[value=0]").prop('selected', true);
@@ -362,7 +376,7 @@ export default function ModalBt() {
 		$("#virtual:checked").prop("checked", false);
 
 		$("#telefono").val("");
-		$("#titulo_evento").val("");
+		$("#titulo_evento").val("");   
 		$("#asistentes").val("");
 		$("#institucion").val("");
 		$("#observaciones").val("");
@@ -379,56 +393,56 @@ export default function ModalBt() {
 
 
 	return (
-		<div id='content-bt' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-bt' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Solicitar sala</h4>
 			</div>
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
 				<p>Usuario:</p>
-				<select class="form-control " id="cboUsuario">
+				<select className="form-control " id="cboUsuario">
 
 				</select>
 
 
-				<p class="top-buffer-x25">¿Número celular?</p>
+				<p className="top-buffer-x25">¿Número celular?</p>
 				<div>
 					<input maxLength="10" minLength="10"
 						id="telefono"
 						placeholder="Especifica tu número celular"
-						style={{ resize: "none" }} class='form-control  max numonly'
+						style={{ resize: "none" }} className='form-control  max numonly'
 						onChange={(e) => validar(e.target.id, e.target.maxLength)}
 					>
 					</input>
-					<label id="telefono-errorBT" class="error" for="telefono" >Campo requerido *</label>
+					<label id="telefono-errorBT" className="error" htmlFor="telefono" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Nombre del evento:</p>
+				<p className="top-buffer-x25">Nombre del evento:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>100</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>100</span></label>
 					<textarea maxLength="100" minLength="1"
 						id="titulo_evento"
 						placeholder="Especifica el titulo"
-						style={{ resize: "none" }} class='form-control  max'
+						style={{ resize: "none" }} className='form-control  max'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="titulo_evento-errorBT" class="error" for="titulo_evento" >Campo requerido *</label>
+					<label id="titulo_evento-errorBT" className="error" htmlFor="titulo_evento" >Campo requerido *</label>
 				</div>
-				<p class="top-buffer-x25">Número de asistentes al evento:</p>
-				<input id="asistentes" class="form-control max numonly" placeholder="Digita el numero de asistentes"
+				<p className="top-buffer-x25">Número de asistentes al evento:</p>
+				<input id="asistentes" className="form-control max numonly" placeholder="Digita el numero de asistentes"
 					maxLength="3"
 					minLength="1"
 					onChange={(e) => validar(e.target.id, e.target.minLength)} />
 
-				<label id="asistentes-errorBT" class="error" for="asistentes" >Campo requerido *</label>
+				<label id="asistentes-errorBT" className="error" htmlFor="asistentes" >Campo requerido *</label>
 
 
 
-				<p class="top-buffer-x25">Fecha del evento:</p>
+				<p className="top-buffer-x25">Fecha del evento:</p>
 				<FormControl id="datepi">
 					<MuiPickersUtilsProvider locale={deLocale} utils={DateFnsUtils} >
-						<KeyboardDatePicker class='form-control datepicker '
+						<KeyboardDatePicker className='form-control datepicker '
 							style={{ borderStyle: 'solid', borderWidth: 1 }}
 							disableToolbar
 							variant='inline'
@@ -445,34 +459,34 @@ export default function ModalBt() {
 				</FormControl>
 
 
-				<p class="top-buffer-x25">Hora de inicio:</p>
-				<select onChange={quitarHoraInicial} class="form-control  sHorarios" id="cboHinicio">
-					<option class='horarios' value='0'>--Selecciona una hora--</option>
-					<option class='horarios' value='1'>9:00 hrs</option>
-					<option class='horarios' value='2'>9:30 hrs</option>
-					<option class='horarios' value='3'>10:00 hrs</option>
-					<option class='horarios' value='4'>10:30 hrs</option>
-					<option class='horarios' value='5'>11:00 hrs</option>
-					<option class='horarios' value='6'>11:30 hrs</option>
-					<option class='horarios' value='7'>12:00 hrs</option>
-					<option class='horarios' value='8'>12:30 hrs</option>
-					<option class='horarios' value='9'>13:00 hrs</option>
-					<option class='horarios' value='10'>13:30 hrs</option>
-					<option class='horarios' value='11'>14:00 hrs</option>
-					<option class='horarios' value='12'>14:30 hrs</option>
-					<option class='horarios' value='13'>15:00 hrs</option>
-					<option class='horarios' value='14'>15:30 hrs</option>
-					<option class='horarios' value='15'>16:00 hrs</option>
-					<option class='horarios' value='16'>16:30 hrs</option>
-					<option class='horarios' value='17'>17:00 hrs</option>
-					<option class='horarios' value='18'>17:30 hrs</option>
-					<option class='horarios' value='19'>18:00 hrs</option>
-					<option class='horarios' value='20'>18:30 hrs</option>
-					<option class='horarios' value='21'>19:00 hrs</option>
+				<p className="top-buffer-x25">Hora de inicio:</p>
+				<select onChange={quitarHoraInicial} className="form-control  sHorarios" id="cboHinicio">
+					<option className='horarios' value='0'>--Selecciona una hora--</option>
+					<option className='horarios' value='1'>9:00 hrs</option>
+					<option className='horarios' value='2'>9:30 hrs</option>
+					<option className='horarios' value='3'>10:00 hrs</option>
+					<option className='horarios' value='4'>10:30 hrs</option>
+					<option className='horarios' value='5'>11:00 hrs</option>
+					<option className='horarios' value='6'>11:30 hrs</option>
+					<option className='horarios' value='7'>12:00 hrs</option>
+					<option className='horarios' value='8'>12:30 hrs</option>
+					<option className='horarios' value='9'>13:00 hrs</option>
+					<option className='horarios' value='10'>13:30 hrs</option>
+					<option className='horarios' value='11'>14:00 hrs</option>
+					<option className='horarios' value='12'>14:30 hrs</option>
+					<option className='horarios' value='13'>15:00 hrs</option>
+					<option className='horarios' value='14'>15:30 hrs</option>
+					<option className='horarios' value='15'>16:00 hrs</option>
+					<option className='horarios' value='16'>16:30 hrs</option>
+					<option className='horarios' value='17'>17:00 hrs</option>
+					<option className='horarios' value='18'>17:30 hrs</option>
+					<option className='horarios' value='19'>18:00 hrs</option>
+					<option className='horarios' value='20'>18:30 hrs</option>
+					<option className='horarios' value='21'>19:00 hrs</option>
 				</select>
-				<label id="cboHinicio-errorBT" class="error" for="cboHinicio" >Campo requerido *</label>
+				<label id="cboHinicio-errorBT" className="error" htmlFor="cboHinicio" >Campo requerido *</label>
 
-				<p class="top-buffer-x25">Hora de termino:</p>
+				<p className="top-buffer-x25">Hora de termino:</p>
 				<select disabled onChange={(e) => {
 
 					if ($("#cboHtermino").val() == 0) {
@@ -492,96 +506,96 @@ export default function ModalBt() {
 						$("#btnGuardar-bt").prop('disabled', true);
 					}
 				}}
-					class="form-control  sHorarios" id="cboHtermino">
-					<option class='horarios' value='0'>--Selecciona una hora--</option>
-					<option class='horarios' value='1'>9:00 hrs</option>
-					<option class='horarios' value='2'>9:30 hrs</option>
-					<option class='horarios' value='3'>10:00 hrs</option>
-					<option class='horarios' value='4'>10:30 hrs</option>
-					<option class='horarios' value='5'>11:00 hrs</option>
-					<option class='horarios' value='6'>11:30 hrs</option>
-					<option class='horarios' value='7'>12:00 hrs</option>
-					<option class='horarios' value='8'>12:30 hrs</option>
-					<option class='horarios' value='9'>13:00 hrs</option>
-					<option class='horarios' value='10'>13:30 hrs</option>
-					<option class='horarios' value='11'>14:00 hrs</option>
-					<option class='horarios' value='12'>14:30 hrs</option>
-					<option class='horarios' value='13'>15:00 hrs</option>
-					<option class='horarios' value='14'>15:30 hrs</option>
-					<option class='horarios' value='15'>16:00 hrs</option>
-					<option class='horarios' value='16'>16:30 hrs</option>
-					<option class='horarios' value='17'>17:00 hrs</option>
-					<option class='horarios' value='18'>17:30 hrs</option>
-					<option class='horarios' value='19'>18:00 hrs</option>
-					<option class='horarios' value='20'>18:30 hrs</option>
-					<option class='horarios' value='21'>19:00 hrs</option>
+					className="form-control  sHorarios" id="cboHtermino">
+					<option className='horarios' value='0'>--Selecciona una hora--</option>
+					<option className='horarios' value='1'>9:00 hrs</option>
+					<option className='horarios' value='2'>9:30 hrs</option>
+					<option className='horarios' value='3'>10:00 hrs</option>
+					<option className='horarios' value='4'>10:30 hrs</option>
+					<option className='horarios' value='5'>11:00 hrs</option>
+					<option className='horarios' value='6'>11:30 hrs</option>
+					<option className='horarios' value='7'>12:00 hrs</option>
+					<option className='horarios' value='8'>12:30 hrs</option>
+					<option className='horarios' value='9'>13:00 hrs</option>
+					<option className='horarios' value='10'>13:30 hrs</option>
+					<option className='horarios' value='11'>14:00 hrs</option>
+					<option className='horarios' value='12'>14:30 hrs</option>
+					<option className='horarios' value='13'>15:00 hrs</option>
+					<option className='horarios' value='14'>15:30 hrs</option>
+					<option className='horarios' value='15'>16:00 hrs</option>
+					<option className='horarios' value='16'>16:30 hrs</option>
+					<option className='horarios' value='17'>17:00 hrs</option>
+					<option className='horarios' value='18'>17:30 hrs</option>
+					<option className='horarios' value='19'>18:00 hrs</option>
+					<option className='horarios' value='20'>18:30 hrs</option>
+					<option className='horarios' value='21'>19:00 hrs</option>
 				</select>
-				<label id="cboHtermino-errorBT" class="error" for="cboHtermino" >Campo requerido *</label>
+				<label id="cboHtermino-errorBT" className="error" htmlFor="cboHtermino" >Campo requerido *</label>
 
-				<p class="top-buffer-x25">Institución u organización con quien sera tu evento:</p>
+				<p className="top-buffer-x25">Institución u organización con quien sera tu evento:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200"
 						id="institucion"
 						placeholder="Especifica la institución u organización"
-						style={{ resize: "none" }} class='form-control max'
+						style={{ resize: "none" }} className='form-control max'
 						minLength="1"
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="institucion-errorBT" class="error" for="institucion" >Campo requerido *</label>
+					<label id="institucion-errorBT" className="error" htmlFor="institucion" >Campo requerido *</label>
 				</div>
-				<p class="top-buffer-x25">Observaciones:</p>
+				<p className="top-buffer-x25">Observaciones:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>500</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>500</span></label>
 					<textarea maxLength="500"
 						id="observaciones"
 						placeholder="Especifica tus observaciones"
-						style={{ resize: "none" }} class='form-control max'
+						style={{ resize: "none" }} className='form-control max'
 						minLength="1"
 					>
 					</textarea>
 				</div>
 
-				<p class="top-buffer-x25">Servicios adicionales:</p>
-				<div class="row text-center">
+				<p className="top-buffer-x25">Servicios adicionales:</p>
+				<div className="row text-center">
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Laptop</small><br />
 						<input id="laptop" value="1" type="checkbox" />
 
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Proyector</small><br />
 						<input id="proyector" value="1" type="checkbox" />
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Agua</small><br />
 						<input id="agua" value="1" type="checkbox" />
 					</div>
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Cafetería</small><br />
 						<input id="cafeteria" value="1" type="checkbox" />
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Sonido</small><br />
 						<input id="sonido" value="1" type="checkbox" />
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Estenografía</small><br />
 						<input id="estenografia" value="1" type="checkbox" />
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Acrilicos</small><br />
 						<input id="acrilicos" value="1" type="checkbox" />
 					</div>
 
-					<div class="col-md-3">
+					<div className="col-md-3">
 						<small>Conexión Virtual</small><br />
 						<input id="virtual" value="1" type="checkbox" />
 					</div>
@@ -595,12 +609,12 @@ export default function ModalBt() {
 
 
 
-				<div class="row top-buffer bottom-buffer-x15">
-					<button id="btnGuardar-bt" class='col-md-3 col-xs-12 btn-primary'
+				<div className="row top-buffer bottom-buffer-x15">
+					<button id="btnGuardar-bt" className='col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitInsert}
 					>Guardar</button>
-					<button id="btnCerrar-bt" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+					<button id="btnCerrar-bt" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 						onClick={limpiar}>Cancelar</button>
 				</div>
 

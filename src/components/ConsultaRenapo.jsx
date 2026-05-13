@@ -15,10 +15,6 @@ var email = "";
 var is_restrict = "";
 Axios.defaults.httpsAgent = new https.Agent({ rejectUnauthorized: false });
 const out = () => {
-	$(".navbar").remove();
-	$(".main-footer").remove();
-	$("#slideshow-container").remove();
-	$("body").removeClass("Inicio");
 	localStorage.clear();
 	window.location.href = "/int/#/";
 
@@ -26,6 +22,9 @@ const out = () => {
 
 const inicio = () => {
 	window.location.href = "/int/#/inicio";
+}
+const renapoo = () => {
+	window.location.href = "/int/#/ConsultaRenapo";
 }
 
 const load = () => {
@@ -86,7 +85,7 @@ function btn(xaction) {
 function consulta() {
 
 	let usr = JSON.parse(localStorage.getItem('credenciales'));
-	console.log(usr);
+	//console.log(usr);
 
 	let user = usr[0].email;
 
@@ -99,7 +98,7 @@ function consulta() {
 
 
 
-	console.log(bodyFormData)
+	//console.log(bodyFormData)
 	btn("1");
 
 	const agent = new https.Agent({
@@ -136,7 +135,7 @@ function consulta() {
 
 		(err) => {
 			btn("2");
-			console.log(err)
+			//console.log(err)
 		});
 }
 
@@ -191,28 +190,28 @@ function ConsultaRenapo(props) {
 		<div className="Inicio">
 			<header>
 
-				<div id="loading" class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div id="loading" className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Alerta />
 				<GaleriaHeader />
 
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">Consulta Masiva RENAPO</Link></li>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+						<li><a href=""><i className="icon icon-home"></i></a></li>
+						<li className="enlace" onClick={inicio}>Inicio</li>
+						<li className="enlace" onClick={renapoo}>Consulta Masiva RENAPO</li>
 					</ol>
 
 					<h3>Consulta Masiva RENAPO</h3>
-					<hr class="red"></hr>
-					<input id="file" type="file" class="form-control">
+					<hr className="red"></hr>
+					<input id="file" type="file" className="form-control">
 
 					</input>
 
 
-					<button id="btnConsultar" onClick={consulta} class="btn btn-primary">Consultar</button>
+					<button id="btnConsultar" onClick={consulta} className="btn btn-primary">Consultar</button>
 				</div>
 
 
@@ -220,10 +219,10 @@ function ConsultaRenapo(props) {
 
 
 
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

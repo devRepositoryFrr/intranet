@@ -28,26 +28,26 @@ export default function ModalBt() {
 
 
 	return (
-		<div id='content-lb' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-lb' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Tus salas reservadas</h4>
 			</div>
 
-			<a class="reservacion bottom-buffer-x15">
-				<span><i class="fas fa-users" style={{ fontSize: 50 }}></i></span>
-				<span class="badge-lb"><p id="lb-counter"></p></span>
+			<a className="reservacion bottom-buffer-x15">
+				<span><i className="fas fa-users" style={{ fontSize: 50 }}></i></span>
+				<span className="badge-lb"><p id="lb-counter"></p></span>
 			</a>
 
-			<div class='modal-body list-parent'>
+			<div className='modal-body list-parent'>
 
-				<div class="lb-list">
+				<div className="lb-list">
 
 				</div>
 
 			</div>
 			<div style={{ padding: 40 }}>
-				<button id="btnCerrar-lb" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+				<button id="btnCerrar-lb" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 					onClick={limpiar}>Salir</button>
 			</div>
 

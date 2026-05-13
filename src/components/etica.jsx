@@ -36,10 +36,10 @@ const get_etica = () => {
 		'<div class="panel panel-default">' +
 		'<div class="panel-heading"><h3 style="text-align: justify">Te invitamos a elegir los valores que consideres acordes con la <a style="text-decoration: underline !important;" href="https://www.gob.mx/conavi/que-hacemos" target="_blank">Visión</a> de la Comisión Nacional de Vivienda</h3></div>' +
 		'<div class="panel-body">' + 
-		'<div class="checkbox" style="text-align: justify"><label for="v1opcion1"><input type="checkbox" name="valor1" id="v1opcion1" value="1" /> Respeto a las tradiciones: Para la Comisión es importante que en la ejecución de las acciones de vivienda se considere en todo momento el respeto por las diversas visiones del mundo, así como por los saberes, las prácticas materiales, sociales y culturales heredadas de generaciones anteriores para el hábitat.</label></div>' +
-		'<div class="checkbox" style="text-align: justify"><label for="v1opcion2"><input type="checkbox" name="valor1" id="v1opcion2" value="2" /> Empatía: El personal de la Comisión, así como los participantes de los programas presupuestarios, deberán comprometerse a actuar con empatía; es decir, con una colaboración afectiva en una realidad ajena, reconociendo a las otras personas como similares en derechos.</label></div>' +
-		'<div class="checkbox" style="text-align: justify"><label for="v1opcion3"><input type="checkbox" name="valor1" id="v1opcion3" value="3" /> Respeto a la Identidad Cultural: En todo momento, el personal de la Comisión procurará contemplar en las propuestas normativas y operativas el respeto de los valores, las tradiciones, los símbolos, las creencias y los modos de vida que funcionen como elementos de cohesión social de la población atendida por los programas presupuestarios.</label></div>' +
-		'<div class="checkbox" style="text-align: justify"><label for="v1opcion4"><input type="checkbox" name="valor1" id="v1opcion4" value="4"/> Participación: La Comisión impulsará a través del diseño y operación de sus programas presupuestarios, la participación comprometida e informada de la ciudadanía en el alcance del derecho humano a una vivienda adecuada.</label></div>' +
+		'<div class="checkbox" style="text-align: justify"><label htmlFor="v1opcion1"><input type="checkbox" name="valor1" id="v1opcion1" value="1" /> Respeto a las tradiciones: Para la Comisión es importante que en la ejecución de las acciones de vivienda se considere en todo momento el respeto por las diversas visiones del mundo, así como por los saberes, las prácticas materiales, sociales y culturales heredadas de generaciones anteriores para el hábitat.</label></div>' +
+		'<div class="checkbox" style="text-align: justify"><label htmlFor="v1opcion2"><input type="checkbox" name="valor1" id="v1opcion2" value="2" /> Empatía: El personal de la Comisión, así como los participantes de los programas presupuestarios, deberán comprometerse a actuar con empatía; es decir, con una colaboración afectiva en una realidad ajena, reconociendo a las otras personas como similares en derechos.</label></div>' +
+		'<div class="checkbox" style="text-align: justify"><label htmlFor="v1opcion3"><input type="checkbox" name="valor1" id="v1opcion3" value="3" /> Respeto a la Identidad Cultural: En todo momento, el personal de la Comisión procurará contemplar en las propuestas normativas y operativas el respeto de los valores, las tradiciones, los símbolos, las creencias y los modos de vida que funcionen como elementos de cohesión social de la población atendida por los programas presupuestarios.</label></div>' +
+		'<div class="checkbox" style="text-align: justify"><label htmlFor="v1opcion4"><input type="checkbox" name="valor1" id="v1opcion4" value="4"/> Participación: La Comisión impulsará a través del diseño y operación de sus programas presupuestarios, la participación comprometida e informada de la ciudadanía en el alcance del derecho humano a una vivienda adecuada.</label></div>' +
 		'</div></div>' +
 		'<div class="panel panel-default">' +
 		'<div class="panel-heading"><h3>Riesgos Éticos</h3></div>' +
@@ -340,38 +340,38 @@ function Etica(props) {
 	return (
 		<div className="Inicio">
 			<header>
-				<div id="loading" class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div id="loading" className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Alerta />
 				<GaleriaHeader />
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">Actualización del Código de Conducta</Link></li>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+						<li><a href=""><i className="icon icon-home"></i></a></li>
+						<li className="enlace" onClick={inicio}>Inicio</li>
+						<li className="active"><Link className="nav-link">Actualización del Código de Conducta</Link></li>
 					</ol>
-					<div id="send" class="hidden flotante send" style={{ right: ancho * 0.1, zIndex: 9999 }}>
-						<div class="bottom-buffer" style={{ cursor: "pointer" }}>
-							<i onClick={send_evaluacion} class="fas fa-paper-plane"></i>
+					<div id="send" className="hidden flotante send" style={{ right: ancho * 0.1, zIndex: 9999 }}>
+						<div className="bottom-buffer" style={{ cursor: "pointer" }}>
+							<i onClick={send_evaluacion} className="fas fa-paper-plane"></i>
 						</div>
 					</div>
-					<div class="eval">
-						<div class="busca">
+					<div className="eval">
+						<div className="busca">
 							<small>Introduce tu número de empleado para acceder a la encuesta</small>
-							<input id="_num_empleado_" class="form-control"></input>
-							<button onClick={get_empleado} class="btn btn-primary" type="button">
-								<span class="glyphicon glyphicon-search"></span>
+							<input id="_num_empleado_" className="form-control"></input>
+							<button onClick={get_empleado} className="btn btn-primary" type="button">
+								<span className="glyphicon glyphicon-search"></span>
 								Buscar
 							</button>
 						</div>
 					</div>
 				</div>
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

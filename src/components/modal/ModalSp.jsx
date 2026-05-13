@@ -127,7 +127,15 @@ function obtenerTipoSoporte(currentUser) {
         $.each(currentUser[0], function (key, value) {
             $("#soporte_txt" + key).text(value);
         });
-        // ...
+        $(".tipoSoporte").remove();
+	var items = [];
+	$("#soporte_cbotipo").append("<option class='tipoSoporte' value='0'>--Selecciona--</option>");
+	$.getJSON("https://sistemaintegral.conavi.gob.mx:81/api/tipo_soporte", function (data) {
+		$.each(data, function (key, val) {
+			$("#soporte_cbotipo").append("<option class='tipoSoporte' value='" + val.id + "'>" + val.descripcion + "</option>");
+
+		});
+	});
     }
 
 
@@ -230,28 +238,28 @@ function obtenerTipoSoporte(currentUser) {
 
 
 	return (
-		<div id='content-sp' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-sp' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 			<input type="hidden" value="1" id="botones" />
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Levantamiento de tickets</h4>
 			</div>
 
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto", padding: 20 }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto", padding: 20 }}>
 				<form id="frmSoporte">
 
 					<p>Área: <strong><span name="soporte.txtarea" id="soporte_txtarea" retrieve="soporte_txtarea"></span></strong></p>
 					<p>Solicitante: <strong><span name="soporte.txtnombre" id="soporte_txtnombre" retrieve="soporte_txtnombre"></span></strong></p>
 					<p>Tipo de soporte:</p>
-					<select id="soporte_cbotipo" name="soporte.cbotipo" retrieve="soporte_cbotipo" class="form-control">
+					<select id="soporte_cbotipo" name="soporte.cbotipo" retrieve="soporte_cbotipo" className="form-control">
 					</select>
 					<p>Descripción del problema:</p>
 					<div>
-						<label style={{ fontSize: 12 }}>Caracteres restantes: <span class="crt-count" style={{ fontSize: 12 }}>500</span></label>
+						<label style={{ fontSize: 12 }}>Caracteres restantes: <span className="crt-count" style={{ fontSize: 12 }}>500</span></label>
 						<textarea maxLength="500"
 							name="soporte.txtdescripcion"
 							id="soporte_txtdescripcion"
 							retrieve="soporte_txtdescripcion"
-							style={{ resize: "none" }} class='form-control bottom-buffer-x15 max'
+							style={{ resize: "none" }} className='form-control bottom-buffer-x15 max'
 						/*onChange={(e) => {
 							if (e.target.value != "") {
 								$("#btnGuardar-ntf").removeClass('disabled');
@@ -271,50 +279,50 @@ function obtenerTipoSoporte(currentUser) {
 
 				</form>
 
-				<button id="add-archivo" class="btn-default">
-					<span class="glyphicon glyphicon-file"></span> Agregar un archivo
+				<button id="add-archivo" className="btn-default">
+					<span className="glyphicon glyphicon-file"></span> Agregar un archivo
 				</button>
 
 				<div>
-					<div id="d-sp1" class="file-select hidden">
-						<i id="i-sp1" class="fas fa-file-upload"></i><span id="s-sp1"> Cargar un archivo</span>
-						<input class="files_" accept="application/pdf, image/jpeg, image/png" id="f-sp1" type="file" style={{ display: "none" }}></input>
+					<div id="d-sp1" className="file-select hidden">
+						<i id="i-sp1" className="fas fa-file-upload"></i><span id="s-sp1"> Cargar un archivo</span>
+						<input className="files_" accept="application/pdf, image/jpeg, image/png" id="f-sp1" type="file" style={{ display: "none" }}></input>
 
 					</div>
 					<input id="t-sp1" type="hidden"></input>
 
-					<div id="d-sp2" class="file-select hidden">
-						<i id="i-sp2" class="fas fa-file-upload"></i><span id="s-sp2"> Cargar un archivo</span>
-						<input class="files_" accept="application/pdf, image/jpeg, image/png" id="f-sp2" type="file" style={{ display: "none" }}></input>
+					<div id="d-sp2" className="file-select hidden">
+						<i id="i-sp2" className="fas fa-file-upload"></i><span id="s-sp2"> Cargar un archivo</span>
+						<input className="files_" accept="application/pdf, image/jpeg, image/png" id="f-sp2" type="file" style={{ display: "none" }}></input>
 
 					</div>
 					<input id="t-sp2" type="hidden"></input>
-					<div id="d-sp3" class="file-select hidden">
-						<i id="i-sp3" class="fas fa-file-upload"></i> <span id="s-sp3">Cargar un archivo</span>
-						<input class="files_" accept="application/pdf,image/jpeg, image/png" id="f-sp3" type="file" style={{ display: "none" }}></input>
+					<div id="d-sp3" className="file-select hidden">
+						<i id="i-sp3" className="fas fa-file-upload"></i> <span id="s-sp3">Cargar un archivo</span>
+						<input className="files_" accept="application/pdf,image/jpeg, image/png" id="f-sp3" type="file" style={{ display: "none" }}></input>
 
 					</div>
 					<input id="t-sp3" type="hidden"></input>
-					<div id="d-sp4" class="file-select hidden">
-						<i id="i-sp4" class="fas fa-file-upload"></i><span id="s-sp4"> Cargar un archivo</span>
-						<input class="files_" accept="application/pdf,image/jpeg, image/png" id="f-sp4" type="file" style={{ display: "none" }}></input>
+					<div id="d-sp4" className="file-select hidden">
+						<i id="i-sp4" className="fas fa-file-upload"></i><span id="s-sp4"> Cargar un archivo</span>
+						<input className="files_" accept="application/pdf,image/jpeg, image/png" id="f-sp4" type="file" style={{ display: "none" }}></input>
 
 					</div>
 					<input id="t-sp4" type="hidden"></input>
-					<div id="d-sp5" class="file-select hidden">
-						<i id="i-sp5" class="fas fa-file-upload"></i><span id="s-sp5"> Cargar un archivo</span>
-						<input class="files_" accept="application/pdf,image/jpeg, image/png  " id="f-sp5" type="file" style={{ display: "none" }}></input>
+					<div id="d-sp5" className="file-select hidden">
+						<i id="i-sp5" className="fas fa-file-upload"></i><span id="s-sp5"> Cargar un archivo</span>
+						<input className="files_" accept="application/pdf,image/jpeg, image/png  " id="f-sp5" type="file" style={{ display: "none" }}></input>
 
 					</div>
 					<input id="t-sp5" type="hidden"></input>
 				</div>
 
-				<button id="btnGuardar-sp" class='disabled col-md-3 col-xs-12 btn-primary'
+				<button id="btnGuardar-sp" className='disabled col-md-3 col-xs-12 btn-primary'
 					style={{ marginRight: 10, marginBottom: 10 }}
 					onClick={submitInsert}
 
 				>Guardar</button>
-				<button id="btnCerrar-sp" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+				<button id="btnCerrar-sp" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 					onClick={limpiar}>Cancelar</button>
 
 			</div>

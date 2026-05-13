@@ -10,16 +10,18 @@ import Axios from 'axios';
 import { getUserCredenciales } from '../../utils/storage';
 
 
-
-const user = getUserCredenciales();
-    if (!user) {
-      window.location.href = "/int/#/";
-        }
-
 export default function ModalSac() {
+const user = getUserCredenciales();
+//console.log("USER:", user); // 👈 AQUÍ EXACTAMENTE
+    if (!user || !user[0]) {
+    window.location.href = "/int/#/";
+    return null;
+  }
+  	const usuario = user[0]; // 👈 CLAVE
+
 	var url = "https://sistemaintegral.conavi.gob.mx:81"
 	//var url = "http://localhost:3001";
-	let subject = "csalgado@conavi.gob.mx;gmiguel@conavi.gob.mx;rtorralba@conavi.gob.mx;amoreno@conavi.gob.mx;coord.seguridad@sedatu.gob.mx;";
+	let subject = "nsanchez@conavi.gob.mx;gmiguel@conavi.gob.mx;rtorralba@conavi.gob.mx;amoreno@conavi.gob.mx;coord.seguridad@sedatu.gob.mx;luhernandez@conavi.gob.mx;";
 	//let subject = "lmmendoza@conavi.gob.mx ; jmvargas@conavi.gob.mx";
 	// var user = JSON.parse(localStorage.getItem('credenciales'));
 
@@ -74,9 +76,10 @@ export default function ModalSac() {
 
 		} else {
 			$("#" + id + "-errorSAC").hide();
-			if (id = "ingresa_vehiculo") {
+			if (id === "ingresa_vehiculo") {
 
-				if ($("#ingresa_vehiculo:checked").val() == "Si") {
+
+				if ($("#ingresa_vehiculo").val() === "SI") {
 					$(".ingresa_vehiculo").removeClass("hidden");
 				} else {
 					$(".ingresa_vehiculo").addClass("hidden");
@@ -131,62 +134,72 @@ export default function ModalSac() {
 	}
 
 	const submitInsert = () => {
-		const d = new Date($("#fecha_visita").val());
-		const formatter = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-		const formattedTime = formatter.format(d);
+  // Validar que todos los campos requeridos estén llenos
+  if (!validaCampos()) {
+    Alert("Por favor completa todos los campos requeridos", "alertaOp alert alert-warning alert-dismissible");
+    return;
+  }
 
-		//console.log(d.toLocaleDateString() + " " + formattedTime.toString());
-		let _fecha = d.toLocaleDateString() + " " + formattedTime.toString();
+  const fechaVisitaVal = $("#fecha_visita").val();
+  if (!fechaVisitaVal) {
+    Alert("Debes ingresar la fecha y hora de la visita", "alertaOp alert alert-warning alert-dismissible");
+    return;
+  }
 
+  const fechaD = new Date(fechaVisitaVal);
 
-	
+  if (isNaN(fechaD.getTime())) {
+    Alert("La fecha ingresada no es válida", "alertaOp alert alert-warning alert-dismissible");
+    return;
+  }
 
-		if (validaCampos()) {
-			Axios.post(url + '/api/solicitar_acceso', {
-				cboUsuario_s: $("#cboUsuario_s").val(),
-				cargo_s: user[0].puesto,
-				area: user[0].area,
-				nombre_visitante: $("#nombre_visitante").val(),
-				tipo_personal: $("#tipo_personal").val(),
-				fecha_visita: $("#fecha_visita").val(),
-				ingresa_vehiculo: $("#ingresa_vehiculo").val(),
-				marca: $("#datos_marca").val(),
-				submarca: $("#datos_submarca").val(),
-				placas: $("#datos_placas").val(),
-				color: $("#datos_color").val(),
-				area_visita: $("#area_visita").val(),
-				email_visitante: $("#email_visitante").val(),
-				celular_visitante: $("#celular_visitante").val(),
-				observaciones: $("#observaciones_s").val()
+  // Formato de fecha para el correo
+  const formatter = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const formattedTime = formatter.format(fechaD);
+  const _fecha = fechaD.toLocaleDateString() + " " + formattedTime.toString();
 
-			}).then(
-				(response) => {
+  // Preparar info del vehículo
+  let vehiculo = "";
+  if ($("#ingresa_vehiculo").val() === "SI") {
+    vehiculo = `<p><span style='color:#821b3f'>●Marca: </span><strong>${$("#datos_marca").val()}</strong></p>
+                <p><span style='color:#821b3f'>●Submarca: </span><strong>${$("#datos_submarca").val()}</strong></p>
+                <p><span style='color:#821b3f'>●Placas: </span><strong>${$("#datos_placas").val()}</strong></p>
+                <p><span style='color:#821b3f'>●Color: </span><strong>${$("#datos_color").val()}</strong></p>`;
+  }
 
-				
-
-					if (response.data != "") {
-						var vehiculo = ""
-						if ($("#ingresa_vehiculo").val() == "SI") {
-							vehiculo = "<p><span style='color:#821b3f'>●Marca: </span><strong>" + $("#datos_marca").val() + "</strong></p>" +
-								"<p><span style='color:#821b3f'>●Submarca: </span><strong>" + $("#datos_submarca").val() + "</strong></p>" +
-								"<p><span style='color:#821b3f'>●Placas: </span><strong>" + $("#datos_placas").val() + "</strong></p>" +
-								"<p><span style='color:#821b3f'>●Color: </span><strong>" + $("#datos_color").val() + "</strong></p>"
-								;
-						} else {
-
-						}
+  // Enviar datos
+  Axios.post(url + '/api/solicitar_acceso', {
+    cboUsuario_s: $("#cboUsuario_s").val(),
+    //cargo_s: user[0].puesto,
+	cargo_s: usuario.puesto || '',
+    area: usuario.area || '',
+    nombre_visitante: $("#nombre_visitante").val(),
+    tipo_personal: $("#tipo_personal").val(),
+    fecha_visita: fechaVisitaVal,
+    ingresa_vehiculo: $("#ingresa_vehiculo").val(),
+    marca: $("#datos_marca").val(),
+    submarca: $("#datos_submarca").val(),
+    placas: $("#datos_placas").val(),
+    color: $("#datos_color").val(),
+    area_visita: $("#area_visita").val(),
+    email_visitante: $("#email_visitante").val(),
+    celular_visitante: $("#celular_visitante").val(),
+    observaciones: $("#observaciones_s").val()
+  })
+    .then((response) => {
+      if (response.data !== "") {
 
 						Alert("¡Solicitud realizada con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
 
 						enviarEmail(
 						/*aplicativo*/"INTRANET - CONAVI:",
-						/*cuerpo*/"<p><span style='color:#821b3f'>●Nombre del solicitante:</span><strong>" + user[0].nombre +  "</strong></p>" +
+						/*cuerpo*/"<p><span style='color:#821b3f'>●Nombre del solicitante:</span><strong>" +  usuario.nombre +  "</strong></p>" +
 						"<p><span style='color:#821b3f'></strong> ●Nombre de la persona que ingresa:</span><strong>" + $("#nombre_visitante").val() +"</strong></p>"+
 						 "</strong> Si necesitas más detalles puedes escribirle al solicitante a:" +
-							"<p><span style='color:#821b3f'>●</span><strong>" + user[0].email + "</strong></p>" +
+							"<p><span style='color:#821b3f'>●</span><strong>" + usuario.email + "</strong></p>" +
 							"<p><span style='color:#821b3f'>●Telefono del solicitante: </span><strong>" + $("#celular_visitante").val() + "</strong></p>" +
-							"<p><span style='colo:#821b3f'>●Cargo del solicitante: </span><strong>" + user[0].puesto + "</strong></p>" +
-							"<p><span style='colo:#821b3f'>●Area del solicitante: </span><strong>" + user[0].area + "</strong></p>" +
+							"<p><span style='colo:#821b3f'>●Cargo del solicitante: </span><strong>" + usuario.puesto + "</strong></p>" +
+							"<p><span style='colo:#821b3f'>●Area del solicitante: </span><strong>" + usuario.area + "</strong></p>" +
 
 						/*asunto*/"<p style='text-align:center'><strong>**Datos adicionales**</strong></p>",
 							/*mensaje*/
@@ -218,17 +231,14 @@ export default function ModalSac() {
 							$("#t-sp5").val());
 						limpiar();
 					} else {
-						Alert("<strong>Ocurrió un errorSAC</strong> al realizar esta solicitud.", "alertaOp alert alert-danger alert-dismissible");
-
-					}
-				},
-
-			).catch(
-				(err) => {
-					//console.log(err)
-				});
-		}
-	};
+						 Alert("<strong>Ocurrió un error</strong> al realizar esta solicitud.", "alertaOp alert alert-danger alert-dismissible");
+      }
+    })
+    .catch((err) => {
+      console.error(err);
+      Alert("Error al enviar la solicitud, intenta nuevamente.", "alertaOp alert alert-danger alert-dismissible");
+    });
+};
 
 	
 
@@ -244,26 +254,49 @@ export default function ModalSac() {
 
 
 	const limpiar = () => {
-		$("#modal").css("display", "none");
-		$("#content-sac").css("display", "none");
-		$('html').css("overflow", "");
-		$(".errorSAC").show();
-		$(".text").val("");
-		$(".check").prop("checked", false);
+  $("#modal").css("display", "none");
+  $("#content-sac").css("display", "none");
+  $("html").css("overflow", "");
 
-	}
+  $(".errorSAC").show();
+  $(".text").val("");
+  $(".check").prop("checked", false);
+
+  // 💡 Solo usuario actual en el combo
+  $("#cboUsuario_s").empty();
+ if (user && user[0]) {
+  $("#cboUsuario_s").append(
+    `<option value="${user[0].id}" selected>${user[0].nombre}</option>`
+  );
+}
+
+
+  // 💡 Limpia select de vehículo y sus campos
+  $("#ingresa_vehiculo").val("0");
+  $(".ingresa_vehiculo").addClass("hidden");
+  $("#datos_marca").val("");
+  $("#datos_submarca").val("");
+  $("#datos_placas").val("");
+  $("#datos_color").val("");
+
+  // 💡 Limpia campos generales
+  $("#fecha_visita").val("");
+  $("#area_visita").val("");
+  $("#observaciones_s").val("");
+};
+
 
 
 
 	return (
-		<div id='content-sac' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-sac' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Solicitar acceso</h4>
 			</div>
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
 				<p>Usuario:</p>
-				<select class="form-control" id="cboUsuario_s">
+				<select className="form-control" id="cboUsuario_s">
 
 				</select>
 
@@ -304,130 +337,130 @@ export default function ModalSac() {
 					</textarea>
 					<label id="email_visitante-errorSAC" class="errorSAC_s errorSAC" for="email_visitante" >Campo requerido *</label>
 				</div>*/}
-				<p class="top-buffer-x25">Telefono de contacto del solicitante:</p>
+				<p className="top-buffer-x25">Telefono de contacto del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>10</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>10</span></label>
 					<textarea maxLength="10" minLength="10"
 						id="celular_visitante"
 						placeholder="Especifica el número telefonico del solicitante"
-						style={{ resize: "none" }} class='form-control  max text numonly'
+						style={{ resize: "none" }} className='form-control  max text numonly'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="celular_visitante-errorSAC" class="errorSAC_s errorSAC" for="celular_visitante" >Campo requerido *</label>
+					<label id="celular_visitante-errorSAC" className="errorSAC_s errorSAC" htmlFor="celular_visitante" >Campo requerido *</label>
 				</div>
 
 
-				<p class="top-buffer-x25">Nombre del visitante del solicitante:</p>
+				<p className="top-buffer-x25">Nombre del visitante del solicitante:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 					<textarea maxLength="150" minLength="1"
 						id="nombre_visitante"
 						placeholder="Especifica el nombre del visitante del solicitante"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="nombre_visitante-errorSAC" class="errorSAC_s errorSAC" for="nombre_visitante" >Campo requerido *</label>
+					<label id="nombre_visitante-errorSAC" className="errorSAC_s errorSAC" htmlFor="nombre_visitante" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Fecha y hora de la visita:</p>
+				<p className="top-buffer-x25">Fecha y hora de la visita:</p>
 				<div>
-					<input type="datetime-local" class="form-control datetime text" id="fecha_visita" minLength="1"
+					<input type="datetime-local" className="form-control datetime text" id="fecha_visita" minLength="1"
 						onChange={(e) => validar(e.target.id, e.target.minLength)}></input><br />
-					<label id="fecha_visita-errorSAC" class="errorSAC_s errorSAC" for="fecha_visita" >Campo requerido *</label>
+					<label id="fecha_visita-errorSAC" className="errorSAC_s errorSAC" htmlFor="fecha_visita" >Campo requerido *</label>
 				</div>
 
 
-				<p class="top-buffer-x25">Área y piso que visita:</p>
+				<p className="top-buffer-x25">Área y piso que visita:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 					<textarea maxLength="150" minLength="1"
 						id="area_visita"
 						placeholder="Especifica área y piso que visita"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
-					<label id="area_visita-errorSAC" class="errorSAC_s errorSAC" for="area_visita" >Campo requerido *</label>
+					<label id="area_visita-errorSAC" className="errorSAC_s errorSAC" htmlFor="area_visita" >Campo requerido *</label>
 				</div>
 
-				<p class="top-buffer-x25">Ingresa con vehículo:</p>
-				<div class="text-justify">
-					<select class="form-control" name="ingresa_vehiculo" id="ingresa_vehiculo"
+				<p className="top-buffer-x25">Ingresa con vehículo:</p>
+				<div className="text-justify">
+					<select className="form-control" name="ingresa_vehiculo" id="ingresa_vehiculo"
 						onChange={(e) => validarcmb(e.target.id)}>
 						<option value="0" >--SELECCIONA--</option>
 						<option value="SI">Si (esta sujeto a disponibilidad de espacios de estacionamiento)</option>
 						<option value="NO">No</option>
 					</select>
 
-					<label id="ingresa_vehiculo-errorSAC" class="errorSAC_s errorSAC" for="ingresa_vehiculo" style={{ display: 'none' }}>Campo requerido *</label>
+					<label id="ingresa_vehiculo-errorSAC" className="errorSAC_s errorSAC" htmlFor="ingresa_vehiculo" style={{ display: 'none' }}>Campo requerido *</label>
 				</div>
 
-				<div class="ingresa_vehiculo hidden">
-					<p class="top-buffer-x25" >Datos del vehículo (Marca, submarca, placas y color):</p>
+				<div className="ingresa_vehiculo hidden">
+					<p className="top-buffer-x25" >Datos del vehículo (Marca, submarca, placas y color):</p>
 					<div>
-						<label style={{ fontSize: 12 }}>Marca: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+						<label style={{ fontSize: 12 }}>Marca: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 						<textarea maxLength="150" minLength="1"
 							id="datos_marca"
 							placeholder="Especifica la marca"
-							style={{ resize: "none" }} class='form-control  max text'
+							style={{ resize: "none" }} className='form-control  max text'
 							onChange={(e) => validar(e.target.id, e.target.minLength)}
 						>
 						</textarea>
-						<label id="datos_marca-errorSAC" class="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_marca" >Campo requerido *</label>
+						<label id="datos_marca-errorSAC" className="errorSAC_s errorSAC ingresa_vehiculo hidden" htmlFor="datos_marca" >Campo requerido *</label>
 					</div>
 					<div>
-						<label style={{ fontSize: 12 }}>Submarca: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+						<label style={{ fontSize: 12 }}>Submarca: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 						<textarea maxLength="150" minLength="1"
 							id="datos_submarca"
 							placeholder="Especifica la submarca"
-							style={{ resize: "none" }} class='form-control  max text'
+							style={{ resize: "none" }} className='form-control  max text'
 							onChange={(e) => validar(e.target.id, e.target.minLength)}
 						>
 						</textarea>
-						<label id="datos_submarca-errorSAC" class="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_submarca" >Campo requerido *</label>
+						<label id="datos_submarca-errorSAC" className="errorSAC_s errorSAC ingresa_vehiculo hidden" htmlFor="datos_submarca" >Campo requerido *</label>
 					</div>
 					<div>
-						<label style={{ fontSize: 12 }}>Placas: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+						<label style={{ fontSize: 12 }}>Placas: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 						<textarea maxLength="150" minLength="1"
 							id="datos_placas"
 							placeholder="Especifica las placas"
-							style={{ resize: "none" }} class='form-control  max text'
+							style={{ resize: "none" }} className='form-control  max text'
 							onChange={(e) => validar(e.target.id, e.target.minLength)}
 						>
 						</textarea>
-						<label id="datos_placas-errorSAC" class="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_placas" >Campo requerido *</label>
+						<label id="datos_placas-errorSAC" className="errorSAC_s errorSAC ingresa_vehiculo hidden" htmlFor="datos_placas" >Campo requerido *</label>
 					</div>
 					<div>
-						<label style={{ fontSize: 12 }}>Color: <span class="crt-count" style={{ fontSize: 12 }}>150</span></label>
+						<label style={{ fontSize: 12 }}>Color: <span className="crt-count" style={{ fontSize: 12 }}>150</span></label>
 						<textarea maxLength="150" minLength="1"
 							id="datos_color"
 							placeholder="Especifica el color"
-							style={{ resize: "none" }} class='form-control  max text'
+							style={{ resize: "none" }} className='form-control  max text'
 							onChange={(e) => validar(e.target.id, e.target.minLength)}
 						>
 						</textarea>
-						<label id="datos_color-errorSAC" class="errorSAC_s errorSAC ingresa_vehiculo hidden" for="datos_color" >Campo requerido *</label>
+						<label id="datos_color-errorSAC" className="errorSAC_s errorSAC ingresa_vehiculo hidden" htmlFor="datos_color" >Campo requerido *</label>
 					</div>
 				</div>
 
 
-				<p class="top-buffer-x25">Observaciones:</p>
+				<p className="top-buffer-x25">Observaciones:</p>
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200" minLength="1"
 						id="observaciones_s"
 						placeholder="Especifica tus observaciones"
-						style={{ resize: "none" }} class='form-control  max text'
+						style={{ resize: "none" }} className='form-control  max text'
 						onChange={(e) => validar(e.target.id, e.target.minLength)}
 					>
 					</textarea>
 
 				</div>
 				<br></br>
-				<div class="alert alert-info" style={{ textAlign: "justify" }}>
-					<p class="p-center"><strong>Nota:</strong></p>
+				<div className="alert alert-info" style={{ textAlign: "justify" }}>
+					<p className="p-center"><strong>Nota:</strong></p>
 					<p id="nota_1">Para brindar el servicio de acceso de manera eficiente, <strong>se deberá solicitar con 1 día hábil de anticipación, en un horario de 09:00 a 19:00 horas;</strong> asimismo, se informa que no se permitirá el acceso los fines de semana, si no está plenamente justificado por el jefe inmediato del personal que acudirá; siempre y cuando se trate de temas de trabajo, además de enviar invariablemente la solicitud en tiempo y forma.</p>
 				</div>
 
@@ -442,12 +475,12 @@ export default function ModalSac() {
 				</div>
 */}
 
-				<div class="row top-buffer bottom-buffer-x15">
-					<button id="btnGuardar-sac" class='col-md-3 col-xs-12 btn-primary'
+				<div className="row top-buffer bottom-buffer-x15">
+					<button id="btnGuardar-sac" className='col-md-3 col-xs-12 btn-primary'
 						style={{ marginRight: 10, marginBottom: 10 }}
 						onClick={submitInsert}
 					>Guardar</button>
-					<button id="btnCerrar-sac" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+					<button id="btnCerrar-sac" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 						onClick={limpiar}>Cancelar</button>
 				</div>
 

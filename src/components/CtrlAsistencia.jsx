@@ -305,45 +305,45 @@ function CtrlAsistencia(props) {
 		<div className="Inicio">
 			<header>
 
-				<div class="loading">
-					<i class="gold fa fa-spin fa-bahai loading-icon"> </i>
+				<div className="loading">
+					<i className="gold fa fa-spin fa-bahai loading-icon"> </i>
 				</div>
 				<Accesibilidad />
 				<Alerta />
 				<GaleriaHeader />
 
-				<div id="cont" class="container">
-					<p style={{ textAlign: "end" }}><span><i class="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} class="gold" style={{ cursor: "pointer" }}>/ Salir<i class="fas fa-sign-out-alt"></i></span></p>
-					<ol id="bread" class="breadcrumb">
-						<li><a href=""><i class="icon icon-home"></i></a></li>
-						<li class="enlace" onClick={inicio}>Inicio</li>
-						<li class="active"><Link class="nav-link">Control de Asistencia</Link></li>
+				<div id="cont" className="container">
+					<p style={{ textAlign: "end" }}><span><i className="fas fa-user-alt gold"></i><strong style={{ paddingLeft: 8, paddingRight: 8 }} id="usr"></strong></span><span onClick={out} className="gold" style={{ cursor: "pointer" }}>/ Salir<i className="fas fa-sign-out-alt"></i></span></p>
+					<ol id="bread" className="breadcrumb">
+						<li><a href=""><i className="icon icon-home"></i></a></li>
+						<li className="enlace" onClick={inicio}>Inicio</li>
+						<li className="active"><Link className="nav-link">Control de Asistencia</Link></li>
 					</ol>
 
-					<div class="flotante" style={{ right: 0, zIndex: 20 }}>
-						<div class="stat">
-							<span id="visitas" class="stat-count"><i class="fas fa-spinner fa-spin"></i></span>
-							<p class="stat-detail">Visitantes</p>
+					<div className="flotante" style={{ right: 0, zIndex: 20 }}>
+						<div className="stat">
+							<span id="visitas" className="stat-count"><i className="fas fa-spinner fa-spin"></i></span>
+							<p className="stat-detail">Visitantes</p>
 						</div>
 					</div>
 
-					<div class="row">
+					<div className="row">
 						<h2>Consulta</h2>
-						<hr class="red"></hr>
+						<hr className="red"></hr>
 					</div>
-					<button id="btnBuscar" class='btn-primary pull-right' type="button" style={{ marginLeft: "5px" }} onClick={consultar}><i class="fa fa-search" aria-hidden="true"></i> Buscar</button>
-					<button id="btnExport" class='btn-default pull-right' type="button" onClick={exportar}><i class="fa fa-cloud-download" aria-hidden="true"></i> Descargar</button>
-					<div class="row top-buffer">
-						<div class="form-group col-md-6">
-							<label class="control-label" for="cmbArea">Area:</label>
-							<select class="input-sm form-control" id="cmbArea">
+					<button id="btnBuscar" className='btn-primary pull-right' type="button" style={{ marginLeft: "5px" }} onClick={consultar}><i className="fa fa-search" aria-hidden="true"></i> Buscar</button>
+					<button id="btnExport" className='btn-default pull-right' type="button" onClick={exportar}><i className="fa fa-cloud-download" aria-hidden="true"></i> Descargar</button>
+					<div className="row top-buffer">
+						<div className="form-group col-md-6">
+							<label className="control-label" htmlFor="cmbArea">Area:</label>
+							<select className="input-sm form-control" id="cmbArea">
 								<option value="0">--SELECCIONA--</option>
 							</select>
 						</div>
 
-						<div class="form-group  col-md-6">
-							<label class="control-label" for="cmbMes">Mes:</label>
-							<select class="input-sm form-control" id="cmbMes">
+						<div className="form-group  col-md-6">
+							<label className="control-label" htmlFor="cmbMes">Mes:</label>
+							<select className="input-sm form-control" id="cmbMes">
 								<option value="0">--SELECCIONA--</option>
 								<option value="1">Enero</option>
 								<option value="2">Febrero</option>
@@ -363,21 +363,21 @@ function CtrlAsistencia(props) {
 					<div style={
 						{ overflow: "auto" }
 					}>
-						<table class="display" style={{ "width": "100%" }} id="tblAsistencia">
+						<table className="display" style={{ "width": "100%" }} id="tblAsistencia">
 							<thead>
 								<tr>
-									<th class="red-text">Detalle</th>
-									<th class="red-text">Nombre</th>
+									<th className="red-text">Detalle</th>
+									<th className="red-text">Nombre</th>
 								</tr>
 							</thead>
 						</table>
 					</div>
 				</div>
 
-				<div class="colofon red-text text-center">
-					<div class="row row-fixed">
-						<div class="col-lg-12 my-auto showcase-text">
-							<p class="lead mb-0">
+				<div className="colofon red-text text-center">
+					<div className="row row-fixed">
+						<div className="col-lg-12 my-auto showcase-text">
+							<p className="lead mb-0">
 								Av. H. Escuela Naval Militar, Coapa, Presidentes Ejidales 1ª Sección, Ciudad de México. C.P. 04470<br></br>Teléfono: 55.91.38.99.91<br></br>Opción 1<br></br>atencionciudadana@conavi.gob.mx
 							</p>
 						</div>

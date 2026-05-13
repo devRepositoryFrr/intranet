@@ -1,9 +1,19 @@
-import React from "react";
-
+import React, { useEffect } from "react";
 import '../assets/css/menuAccesibilidad.css';
-import '../assets/js/funciones-accesibilidad.js';
 
 export default function Accesibilidad() {
+    
+    useEffect(() => {
+        // Importar dinámicamente el script
+        import('../assets/js/funciones-accesibilidad.js')
+            .then(() => {
+               // console.log('Funciones de accesibilidad cargadas');
+            })
+            .catch(err => {
+                //console.error('Error cargando accesibilidad:', err);
+            });
+    }, []);
+
     return (
         <div>
             <div>
@@ -23,86 +33,86 @@ export default function Accesibilidad() {
             <div id="guia-lectura">
             </div>
 
-            <div id="menu-accesibilidad" class="div-ttexto">
-                <div class="">
-                    <div class="row">
-                        <button id="menu-alt-open" class="texto-accesibilidad texto-accesibilidad-plus">
-                            <i class="fas fa-child" aria-hidden="true" />
+            <div id="menu-accesibilidad" className="div-ttexto">
+                <div className="">
+                    <div className="row">
+                        <button id="menu-alt-open" className="texto-accesibilidad texto-accesibilidad-plus">
+                            <i className="fas fa-child" aria-hidden="true" />
                         </button>
                     </div>
 
                     <div id="accesibilidad-alt">
-                        <div class="row">
-                            <button id="btnDislexia" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-italic" aria-hidden="true" />
-                                <span>Cambio de tipografia dislexia.</span><i class=""></i>
+                        <div className="row">
+                            <button id="btnDislexia" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-italic" aria-hidden="true" />
+                                <span>Cambio de tipografia dislexia.</span><i className=""></i>
                             </button>
                         </div>
 
-                        <div class="row">
-                            <button id="btnEv" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-text-height" aria-hidden="true" />
-                                <span>Espaciado vertical.</span><i class=""></i>
+                        <div className="row">
+                            <button id="btnEv" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-text-height" aria-hidden="true" />
+                                <span>Espaciado vertical.</span><i className=""></i>
                             </button>
                         </div>
 
-                        <div class="row">
-                            <button id="btnEh" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-text-width" aria-hidden="true" />
-                                <span>Espaciado Horizontal.</span><i class=""></i>
+                        <div className="row">
+                            <button id="btnEh" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-text-width" aria-hidden="true" />
+                                <span>Espaciado Horizontal.</span><i className=""></i>
                             </button>
                         </div>
-                        <div class="row" >
-                            <button id="btn-increase" class="texto-accesibilidad texto-accesibilidad-plus tip">
+                        <div className="row" >
+                            <button id="btn-increase" className="texto-accesibilidad texto-accesibilidad-plus tip">
                                 <b>A+</b>
                                 <span>Aumentar tamaño de fuente.</span>
                             </button>
                         </div>
-                        <div class="row" >
-                            <button id="btn-orig" class="texto-accesibilidad texto-accesibilidad-plus tip">
+                        <div className="row" >
+                            <button id="btn-orig" className="texto-accesibilidad texto-accesibilidad-plus tip">
                                 <b>A</b>
                                 <span>Restaurar tamaño de fuente.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btn-decrease" class="texto-accesibilidad texto-accesibilidad-plus tip">
+                        <div className="row">
+                            <button id="btn-decrease" className="texto-accesibilidad texto-accesibilidad-plus tip">
                                 <b>Aa-</b>
                                 <span>Reducir tamaño de fuente.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnEgrises" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-adjust" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnEgrises" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-adjust" aria-hidden="true" />
                                 <span>Escala de grises.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnLpantalla" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-assistive-listening-systems" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnLpantalla" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-assistive-listening-systems" aria-hidden="true" />
                                 <span>Lector de pantalla.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnApuntero" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-mouse-pointer" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnApuntero" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-mouse-pointer" aria-hidden="true" />
                                 <span>Aumentar tamaño de puntero.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnCcontraste" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-palette InvertContrast" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnCcontraste" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-palette InvertContrast" aria-hidden="true" />
                                 <span>Invertir colores.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnMlectura" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-grip-lines" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnMlectura" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-grip-lines" aria-hidden="true" />
                                 <span>Mascara de lectura.</span>
                             </button>
                         </div>
-                        <div class="row">
-                            <button id="btnGlectura" class="texto-accesibilidad texto-accesibilidad-plus tip">
-                                <i class="fas fa-low-vision" aria-hidden="true" />
+                        <div className="row">
+                            <button id="btnGlectura" className="texto-accesibilidad texto-accesibilidad-plus tip">
+                                <i className="fas fa-low-vision" aria-hidden="true" />
                                 <span>Guía de lectura.</span>
                             </button>
                         </div>

@@ -12,7 +12,7 @@ $(document).ready(function () {
         var este = $(this);
         var maxlength = este.attr('maxlength');
         var maxlengthint = parseInt(maxlength);
-        var textoActual = este.val();
+        //var textoActual = este.val();
         var currentCharacters = este.val().length;
 
         var remainingCharacters = maxlengthint - currentCharacters;

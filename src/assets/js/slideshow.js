@@ -11,7 +11,7 @@ $(document).ready(function () {
     showSlides();
 
     function showSlides() {
-        if ($("body").hasClass("Inicio") == true) {
+        if ($("body").hasClass("Inicio") === true) {
             var i;
             for (i = 0; i < slides.length; i++) {
                 slides[i].style.opacity = "0";
@@ -25,7 +25,7 @@ $(document).ready(function () {
             slides[slideIndex_gal - 1].style.zIndex = "1";
             dots[slideIndex_gal - 1].className += " active-dot";
         }
-        setTimeout(showSlides, 5000); // Change image every 2 seconds
+        setTimeout(showSlides, 3000); // Change image every 2 seconds
     }
 
 

@@ -46,7 +46,16 @@ let subject = "soportesistemas@conavi.gob.mx";
 //let subject = "lmmendoza@conavi.gob.mx";
 
 function getAsis() {
-	//var user = JSON.parse(localStorage.getItem('credenciales'));
+	// ✅ Descomenta esta línea o define user de otra forma
+	var user = JSON.parse(localStorage.getItem('credenciales'));
+	
+	// ✅ AGREGA esta validación antes de usar user
+	if (!user || !user[0] || !user[0].email) {
+		//console.error('No hay usuario en localStorage');
+		// Puedes mostrar un mensaje al usuario o redirigir al login
+		return;
+	}
+	
 	let mes = $("#cmbMes").val();
 	//console.log(mes)
 	//$('#tblAsis').DataTable().clear().destroy();
@@ -58,7 +67,7 @@ function getAsis() {
 			if (a.salida == null) a.salida = '-';
 		});
 		json = data;
-		console.log(data)
+		//console.log(data)
 		dt = $("#tblAsis").DataTable({
 			"destroy": true,
 			"bDestroy": true,
@@ -110,6 +119,7 @@ export default function ModalAsis() {
 	const [longitude, setLongitude] = useState('')
 	const [date, setDate] = useState(new Date());
 	const [activeTab, setActiveTab] = useState('tab-01'); // <--- NUEVO
+	const [alerta, setAlerta] = useState({ mensaje: '', tipo: '', visible: false });
 	var options = { hour12: false };
 
 	useEffect(() => {
@@ -119,14 +129,14 @@ export default function ModalAsis() {
     		  window.location.href = "/int/#/";
      		 return;
   			 }
-		fetch('https://geolocation-db.com/json/')
+		/*fetch('https://geolocation-db.com/json/')
 			.then(response => response.json())
 			.then(data => {
 				setIPAddress(data.IPv4)
 				setCountry(data.country_name)
 				setLatitude(data.latitude)
 				setLongitude(data.longitude)
-			})
+			})*/
 		limpiar();
 		obtenerAistencia(currentUser);
 		$("#cmbMes").change(function () { // get the selected file from the input
@@ -172,10 +182,11 @@ function obtenerAistencia(currentUser) {
 		let mes = $("#cmbMes").val(month);
 		getAsis();
 	}
-	const submitInsert = () => {
+	const submitInsert = (e) => {
+		if (e) e.preventDefault();
 		var tipoe = $("#asist_cbotipo").children("option:selected").val();
-		if (ipAddress == "201.96.171.158" & tipoe != 0) {
-			//var user = JSON.parse(localStorage.getItem('credenciales'));
+		// ✅ Elimina la validación de IP, solo valida tipoe
+		if (tipoe != 0) {
 			Axios.post(api_cnfg + '/api/reg_ent', {
 				usuario: user[0].email,
 				tipo_asist: tipoe,
@@ -188,7 +199,6 @@ function obtenerAistencia(currentUser) {
 				(response) => {
 					if (response.data[0].en == "0") {
 						limpiar();
-						//asistencia();
 						getAsis();
 						Alert("¡Registraste tú entrada con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
 					} else if (response.data[0].en >= "1") {
@@ -208,7 +218,7 @@ function obtenerAistencia(currentUser) {
 				});
 		}
 		else {
-			Alert("<strong>Ocurrió un error</strong> al registrar tú entrada", "alertaOp alert alert-danger alert-dismissible");
+			Alert("<strong>Selecciona un tipo de asistencia</strong>", "alertaOp alert alert-danger alert-dismissible");
 		}
 	};
 
@@ -230,63 +240,60 @@ function obtenerAistencia(currentUser) {
 			
 
 		let diff = date2 - date1;
-		console.log(diff / 1000 / 60 / 60);
+		//console.log(diff / 1000 / 60 / 60);
 		}
 	}
-	const submitSal = () => {
-		let diff = timeDiff();
-		let anticipada = false;
-		//if(diff <= 0 || anticipada){
-		if (ipAddress == "201.96.171.158") {
-			//var user = JSON.parse(localStorage.getItem('credenciales'));
-			Axios.post(api_cnfg + "/api/reg_sal", {
-				usuario: user[0].email,
-				salida: $("#asist_txtdateS").text(),
-				latitud: latitude,
-				longitud: longitude,
-				ip: ipAddress
+	const submitSal = (e) => {
+		if (e) e.preventDefault(); // ✅ Prevenir el submit por defecto
+		// ✅ Elimina la validación de IP
+		Axios.post(api_cnfg + "/api/reg_sal", {
+			usuario: user[0].email,
+			salida: $("#asist_txtdateS").text(),
+			latitud: latitude,
+			longitud: longitude,
+			ip: ipAddress
 
-			}).then(
-				(response) => {
-					//console.log("salida ", response.data[0].en)
-					if (response.data[0].en != "0" && response.data[0].en != "-1") {
-						limpiar();
-						//asistencia();
-						getAsis(); // <-- refresca la tabla local
-						Alert("¡Registraste tú salida con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
-					} else if (response.data[0].en == "0") {
-						Alert("<strong>No cuentas</strong> con registro de entrada", "alertaOp alert alert-danger alert-dismissible");
-					} else if (response.data[0].en == "-1") {
-						Alert("<strong>Ya cuentas</strong> con registro de salida", "alertaOp alert alert-danger alert-dismissible");
-					}
-
-					else {
-						Alert("<strong>Ocurrió un error</strong> al registrar tú salida", "alertaOp alert alert-danger alert-dismissible");
-
-					}
-				},
-			).catch(
-
-				(err) => {
+		}).then(
+			(response) => {
+				//console.log("salida ", response.data[0].en)
+				if (response.data[0].en != "0" && response.data[0].en != "-1") {
 					limpiar();
-					//console.log(err)
-				});
-		}
-		else {
-			Alert("<strong>Ocurrió un error</strong> al registrar tú entrada", "alertaOp alert alert-danger alert-dismissible");
-		}
+					//asistencia();
+					getAsis(); // <-- refresca la tabla local
+					Alert("¡Registraste tú salida con<strong> éxito</strong>!", "alertaOp alert alert-success alert-dismissible");
+				} else if (response.data[0].en == "0") {
+					Alert("<strong>No cuentas</strong> con registro de entrada", "alertaOp alert alert-danger alert-dismissible");
+				} else if (response.data[0].en == "-1") {
+					Alert("<strong>Ya cuentas</strong> con registro de salida", "alertaOp alert alert-danger alert-dismissible");
+				}
+
+				else {
+					Alert("<strong>Ocurrió un error</strong> al registrar tú salida", "alertaOp alert alert-danger alert-dismissible");
+
+				}
+			},
+		).catch(
+
+			(err) => {
+				limpiar();
+				//console.log(err)
+			});
 	/*}else{
 		diff = true;
 		Alert("<strong>¿Deseas registrar</strong> tu salida anticipada?"+
 			"<button id='btnOkS' class='col-md-3 col-xs-12 btn-primary pull-right' type='button' onClick={submitSal}>Aceptar</button>", "alertaOp alert alert-warning alert-dismissible");
 	}*/
 	};
+	const mostrarAlerta = (mensaje, tipo) => {
+		setAlerta({ mensaje, tipo, visible: true });
+		setTimeout(() => setAlerta({ mensaje: '', tipo: '', visible: false }), 4000);
+	};
 	return (
-		<div id='content-asis' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
-			<div class='modal-header'>
+		<div id='content-asis' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Control de Asistencia</h4>
 			</div>
-			<div class='modal-body masis' style={{ overflowX: "auto", overflowY: "auto", padding: 20 }}>
+			<div className='modal-body masis' style={{ overflowX: "auto", overflowY: "auto", padding: 20 }}>
 				<ul className="nav nav-tabs">
                     <li className={activeTab === 'tab-01' ? 'active' : ''}>
                         <a href="#tab-01" onClick={e => { e.preventDefault(); setActiveTab('tab-01'); }}>
@@ -304,7 +311,7 @@ function obtenerAistencia(currentUser) {
                         </a>
                     </li>
                 </ul>
-				<div class="tab-content">
+				<div className="tab-content">
 					<div className={`tab-pane${activeTab === 'tab-01' ? ' active' : ''} tab-01`} id="tab-01">
 						<form id="frmAsis">
 							<div>
@@ -315,15 +322,15 @@ function obtenerAistencia(currentUser) {
 							</div>
 							<div>
 								<p>Tipo Asistencia:</p>
-								<select id="asist_cbotipo" name="asist.cbotipo" retrieve="asist_cbotipo" class="form-control">
+								<select id="asist_cbotipo" name="asist.cbotipo" retrieve="asist_cbotipo" className="form-control">
 									<option value="0">--SELECCIONA--</option>
 									<option value="1">Oficina</option>
 									<option value="2">Remoto</option>
 								</select>
 							</div>
 						</form>
-						<button id="btnGuardar-e" class='col-md-3 col-xs-12 btn-primary pull-right' type="button" onClick={submitInsert}>Guardar</button>
-						<button id="btnCerrar-e" class='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
+						<button id="btnGuardar-e" className='col-md-3 col-xs-12 btn-primary pull-right' type="button" onClick={submitInsert}>Guardar</button>
+						<button id="btnCerrar-e" className='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
 					</div>
 					<div className={`tab-pane${activeTab === 'tab-02' ? ' active' : ''} tab-02`} id="tab-02">
 
@@ -335,8 +342,8 @@ function obtenerAistencia(currentUser) {
 
 							</div>
 						</form>
-						<button id="btnGuardar-s" class='col-md-3 col-xs-12 btn-primary pull-right' type="button" onClick={submitSal}>Guardar</button>
-						<button id="btnCerrar-s" class='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
+						<button id="btnGuardar-s" className='col-md-3 col-xs-12 btn-primary pull-right' type="button" onClick={submitSal}>Guardar</button>
+						<button id="btnCerrar-s" className='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
 						{/*<div>
 <p>Your IP Address is: {ipAddress}</p>
 <p>Your country is: {country}</p>
@@ -345,9 +352,9 @@ function obtenerAistencia(currentUser) {
 </div>*/}
 					</div>
 					<div className={`tab-pane${activeTab === 'tab-03' ? ' active' : ''} tab-03`} id="tab-03">
-						<div class="form-group">
-							<label class="control-label" for="cmbMes">Mes:</label>
-							<select class="input-sm form-control" id="cmbMes">
+						<div className="form-group">
+							<label className="control-label" htmlFor="cmbMes">Mes:</label>
+							<select className="input-sm form-control" id="cmbMes">
 								<option value="0">--SELECCIONA--</option>
 								<option value="1">Enero</option>
 								<option value="2">Febrero</option>
@@ -364,15 +371,15 @@ function obtenerAistencia(currentUser) {
 							</select>
 						</div>
 
-						<table class="table" id="tblAsis" style={{ width: "100%" }}>
+						<table className="table" id="tblAsis" style={{ width: "100%" }}>
 							<thead>
-								<tr class="">
-									<th id="" class="red-text">Id</th>
-									<th id="" class="red-text">Asistencia</th>
-									<th id="" class="red-text">Fecha</th>
-									<th id="" class="red-text">Entrada</th>
-									<th id="" class="red-text">Salida</th>
-									<th id="" class="red-text">Incidencia</th>
+								<tr className="">
+									<th id="" className="red-text">Id</th>
+									<th id="" className="red-text">Asistencia</th>
+									<th id="" className="red-text">Fecha</th>
+									<th id="" className="red-text">Entrada</th>
+									<th id="" className="red-text">Salida</th>
+									<th id="" className="red-text">Incidencia</th>
 									{//<th id="" class="red-text">Comentarios</th>
 										//<th id="" class="red-text">Justifica</th>
 									}
@@ -381,7 +388,7 @@ function obtenerAistencia(currentUser) {
 							</thead>
 							<tbody></tbody>
 						</table>
-						<button id="btnCerrar-c" class='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
+						<button id="btnCerrar-c" className='col-md-3 col-xs-12  btn-default pull-right' type="button" onClick={limpiar}>Cancelar</button>
 					</div>
 				</div>
 			</div>

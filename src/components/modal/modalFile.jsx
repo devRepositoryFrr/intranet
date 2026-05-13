@@ -102,36 +102,36 @@ export default function ModalDt() {
     });
 
     return (
-        <div id='content-upd' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+        <div id='content-upd' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-            <div class='modal-header'>
+            <div className='modal-header'>
                 <h4 id='titulo-modal' style={{ fontWeight: 300 }}>Modificación de documentos</h4>
             </div>
 
-            <div class="row" >
+            <div className="row" >
 
             </div>
 
-            <div style={{ padding: 20 }} class='modal-body list-parent'>
-                <input type="hidden" id="path" class="form-control" />
-                <input type="hidden" id="id_file" class="form-control" />
-                <input type="hidden" id="tabla_actual" class="form-control" />
-                <input type="hidden" id="ruta_actual" class="form-control" />
+            <div style={{ padding: 20 }} className='modal-body list-parent'>
+                <input type="hidden" id="path" className="form-control" />
+                <input type="hidden" id="id_file" className="form-control" />
+                <input type="hidden" id="tabla_actual" className="form-control" />
+                <input type="hidden" id="ruta_actual" className="form-control" />
                 <small>Nombre de archivo</small>
-                <input id="nombre_actual" class="form-control" />
+                <input id="nombre_actual" className="form-control" />
 
                 <small>Reemplazar documento</small>
-                <input id="nuevo_archivo" class="form-control" type="file" />
+                <input id="nuevo_archivo" className="form-control" type="file" />
             </div>
 
             <div style={{ padding: 40 }}>
-                <button id="btnGuardar" class='col-md-3 col-xs-12 btn-primary'
+                <button id="btnGuardar" className='col-md-3 col-xs-12 btn-primary'
                     onClick={submitUpdate}
                     style={{ marginRight: 10, marginBottom: 10 }}
 
 
                 >Guardar</button>
-                <button id="btnCerrar" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+                <button id="btnCerrar" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
                     onClick={limpiar}
                 >Cancelar</button>
 

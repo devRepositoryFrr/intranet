@@ -65,19 +65,19 @@ export default function ModalNtf() {
 	};
 
 	return (
-		<div id='content-ntf' class='modal-content' style={{ display: "none", overflow: "hidden" }}>
+		<div id='content-ntf' className='modal-content' style={{ display: "none", overflow: "hidden" }}>
 
-			<div class='modal-header'>
+			<div className='modal-header'>
 				<h4 id='titulo-modal' style={{ fontWeight: 300 }}>Nueva notificación</h4>
 			</div>
-			<div class='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
+			<div className='modal-body' style={{ height: 450, overflowX: "auto", overflowY: "auto" }}>
 
 				<p>Vigencia desde:</p>
 
 
 				<FormControl>
 					<MuiPickersUtilsProvider locale={deLocale} utils={DateFnsUtils} >
-						<KeyboardDatePicker class='form-control datepicker bottom-buffer-x15'
+						<KeyboardDatePicker className='form-control datepicker bottom-buffer-x15'
 							style={{ borderStyle: 'solid', borderWidth: 1 }}
 							disableToolbar
 							variant='inline'
@@ -93,7 +93,7 @@ export default function ModalNtf() {
 				<p>Hasta desde:</p>
 				<FormControl>
 					<MuiPickersUtilsProvider locale={deLocale} utils={DateFnsUtils} >
-						<KeyboardDatePicker class='form-control datepicker bottom-buffer-x15'
+						<KeyboardDatePicker className='form-control datepicker bottom-buffer-x15'
 							style={{ borderStyle: 'solid', borderWidth: 1 }}
 							disableToolbar
 							variant='inline'
@@ -114,10 +114,10 @@ export default function ModalNtf() {
 
 
 				<div>
-					<label style={{ fontSize: 12 }}>Carateres restantes: <span class="crt-count" style={{ fontSize: 12 }}>200</span></label>
+					<label style={{ fontSize: 12 }}>Carateres restantes: <span className="crt-count" style={{ fontSize: 12 }}>200</span></label>
 					<textarea maxLength="200"
 						id="txtDescripcion-ntf"
-						style={{ resize: "none" }} class='form-control bottom-buffer-x15 max'
+						style={{ resize: "none" }} className='form-control bottom-buffer-x15 max'
 						onChange={(e) => {
 							if (e.target.value != "") {
 								$("#btnGuardar-ntf").removeClass('disabled');
@@ -137,11 +137,11 @@ export default function ModalNtf() {
 
 
 
-				<button id="btnGuardar-ntf" class='disabled col-md-3 col-xs-12 btn-primary'
+				<button id="btnGuardar-ntf" className='disabled col-md-3 col-xs-12 btn-primary'
 					style={{ marginRight: 10, marginBottom: 10 }}
 					onClick={submitInsert}
 				>Guardar</button>
-				<button id="btnCerrar-ntf" class='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
+				<button id="btnCerrar-ntf" className='col-md-3 col-xs-12  btn-default bottom-buffer-x15'
 				onClick={limpiar}>Cancelar</button>
 
 

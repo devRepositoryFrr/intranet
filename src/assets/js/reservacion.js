@@ -13,7 +13,7 @@ $(document).ready(function() {
 
         }).then(
             (response) => {
-                if (response.data != "") {
+                if (response.data !== "") {
                     $('#' + element).parent().parent().
                     animate({
                         'opacity': '0',
